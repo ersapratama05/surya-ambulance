@@ -1,82 +1,71 @@
-import { MapPinned } from "lucide-react";
+import { MapPinned, Route, Plane, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { Reveal } from "@/components/motion/reveal";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
+
+const REGION_META = [
+  { icon: MapPinned, mode: "Jalur Darat" },
+  { icon: Route, mode: "Darat & Laut" },
+  { icon: Plane, mode: "Udara & Laut" },
+  { icon: ShieldCheck, mode: "Siaga Lokasi" },
+] as const;
 
 export function ServiceAreasAndProcess() {
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section
+      id="jangkauan"
+      className="scroll-mt-18 border-y border-sky-100 bg-[#F7FBFF] py-12 sm:py-14"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
-          {/* Area Layanan */}
-          <div className="lg:col-span-5 space-y-6">
-            <Reveal>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#0284C7]">
-                Jangkauan Operasional
-              </p>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B2545] sm:text-3xl">
-                Area Layanan Kami
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Cakupan wilayah operasional dapat dikonfirmasi langsung sesuai
-                lokasi penjemputan dan rumah sakit tujuan Anda.
-              </p>
-            </Reveal>
+        <ScrollReveal
+          variant="left"
+          className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end"
+        >
+          <div className="max-w-2xl">
+            <h2 className="text-xl font-extrabold tracking-tight text-[#0B2545] sm:text-2xl">
+              Jangkauan Seluruh Indonesia
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+              Melayani penjemputan dalam kota, rujukan lintas provinsi, hingga
+              pengiriman antar pulau.
+            </p>
+          </div>
+        </ScrollReveal>
 
-            <div className="space-y-3">
-              {siteConfig.serviceAreas.map((area, idx) => (
-                <Reveal key={area.region} delay={idx * 0.04}>
-                  <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-                    <MapPinned
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#0284C7]"
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {siteConfig.serviceAreas.map((area, idx) => {
+            const meta = REGION_META[idx] ?? REGION_META[0];
+            const Icon = meta.icon;
+
+            return (
+              <ScrollReveal
+                key={area.region}
+                variant="card"
+                delayMs={idx * 70}
+                className="h-full"
+              >
+                <article className="flex h-full flex-col rounded-2xl border border-sky-100/90 border-t-2 border-t-[#0369A1] bg-white p-5 shadow-[0_2px_10px_rgba(11,37,69,0.03)]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
                       aria-hidden="true"
-                    />
-                    <div>
-                      <h3 className="text-sm font-bold text-[#0B2545]">
-                        {area.region}
-                      </h3>
-                      <p className="mt-0.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                        {area.coverage}
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-
-          {/* Proses Pemesanan */}
-          <div className="lg:col-span-7 space-y-6">
-            <Reveal>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#0284C7]">
-                Alur Pemesanan
-              </p>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B2545] sm:text-3xl">
-                Proses Pemesanan Ambulans yang Mudah
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Empat langkah ringkas dari konfirmasi awal hingga pengantaran pasien
-                tiba dengan aman di tujuan.
-              </p>
-            </Reveal>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {siteConfig.bookingSteps.map((item, idx) => (
-                <Reveal key={item.step} delay={idx * 0.05}>
-                  <div className="h-full rounded-2xl border border-slate-200 bg-white p-5">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B2545] text-xs font-bold text-white">
-                      {item.step}
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#0369A1]"
+                    >
+                      <Icon className="h-5 w-5" />
                     </span>
-                    <h3 className="mt-3.5 text-base font-bold text-[#0B2545]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                      {item.description}
-                    </p>
+                    <span className="text-[11px] font-bold tracking-wide text-[#0369A1] uppercase">
+                      {meta.mode}
+                    </span>
                   </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
+
+                  <h3 className="mt-4 text-base font-bold leading-snug text-[#0B2545]">
+                    {area.region}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                    {area.coverage}
+                  </p>
+                </article>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
     </section>

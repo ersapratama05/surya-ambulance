@@ -1,117 +1,615 @@
-import Image from "next/image";
-import { Camera } from "lucide-react";
+"use client";
 
-const documentationPhotos = [
+import * as React from "react";
+import Image from "next/image";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { cn } from "@/lib/utils";
+
+type GalleryCategory =
+  | "Semua"
+  | "Armada & Kabin"
+  | "Evakuasi Pasien"
+  | "Event & Kedukaan";
+
+interface DocumentationPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+  category: Exclude<GalleryCategory, "Semua">;
+  objectPosition?: string;
+}
+
+const CATEGORIES: GalleryCategory[] = [
+  "Semua",
+  "Armada & Kabin",
+  "Evakuasi Pasien",
+  "Event & Kedukaan",
+];
+
+const documentationPhotos: DocumentationPhoto[] = [
+  // 1. Armada & Kabin
   {
-    src: "/images/ambulance-hero.jpg",
-    alt: "Armada Surya Ambulance siaga di jalan raya dengan lampu rotator darurat",
-    caption: "Armada Siaga Darurat",
-    tag: "Operasional",
+    src: "/images/armada.jpeg",
+    alt: "Dua unit armada Surya Ambulance bersiaga berdampingan siap beroperasi melayani penjemputan.",
+    caption: "Armada Surya Ambulance",
+    category: "Armada & Kabin",
+    objectPosition: "object-[50%_55%]",
   },
   {
-    src: "/images/ambulance-interior.jpg",
-    alt: "Interior kabin Surya Ambulance dilengkapi tandu evakuasi, tabung oksigen, dan kotak P3K",
+    src: "/images/unit1.jpeg",
+    alt: "Interior kabin Surya Ambulance dilengkapi tandu oranye, tas medis, tabung oksigen, kotak P3K, dan APAR.",
     caption: "Kabin & Perlengkapan Medis",
-    tag: "Interior Unit",
-  },
-  {
-    src: "/images/patient-transport-care.jpg",
-    alt: "Pendampingan pasien di atas tandu di dalam kabin Surya Ambulance",
-    caption: "Pendampingan Pasien",
-    tag: "Transportasi",
+    category: "Armada & Kabin",
+    objectPosition: "object-center",
   },
   {
     src: "/images/ambulance-hospital.jpg",
-    alt: "Unit Surya Ambulance bersiaga di area lobi penjemputan rumah sakit",
+    alt: "Unit Surya Ambulance bersiaga di area lobi penjemputan rumah sakit untuk rujukan pasien.",
     caption: "Penjemputan Rumah Sakit",
-    tag: "Rujukan",
-  },
-  {
-    src: "/images/medical-event-support.jpg",
-    alt: "Tim medis Surya Ambulance memberikan pertolongan awal di tenda medis acara",
-    caption: "Tim Medis Standby Acara",
-    tag: "Event Support",
-  },
-  {
-    src: "/images/ambulance-fleet-duo.jpg",
-    alt: "Koordinasi armada Surya Ambulance bersama unit ambulans rumah sakit",
-    caption: "Koordinasi Rujukan",
-    tag: "Sinergi Medis",
+    category: "Armada & Kabin",
+    objectPosition: "object-center",
   },
   {
     src: "/images/ambulance-side.jpg",
-    alt: "Tampak samping armada Surya Ambulance dengan identitas layanan darurat",
-    caption: "Armada Tampak Samping",
-    tag: "Unit Siaga",
+    alt: "Tampak samping unit Surya Ambulance dengan identitas layanan darurat 24 jam.",
+    caption: "Unit Tampak Samping",
+    category: "Armada & Kabin",
+    objectPosition: "object-[50%_60%]",
+  },
+
+  // 2. Evakuasi Pasien
+  {
+    src: "/images/jemput-pasien1.jpeg",
+    alt: "Petugas Surya Ambulance bersama pendamping memasukkan tandu pasien dengan aman ke dalam kabin.",
+    caption: "Penjemputan & Pendampingan Pasien",
+    category: "Evakuasi Pasien",
+    objectPosition: "object-center",
+  },
+  {
+    src: "/images/jemput-pasien2.jpeg",
+    alt: "Evakuasi pasien menggunakan tandu bersama petugas dan keluarga langsung dari kediaman.",
+    caption: "Evakuasi Pasien dari Rumah",
+    category: "Evakuasi Pasien",
+    objectPosition: "object-[50%_38%]",
+  },
+  {
+    src: "/images/pasien2.jpeg",
+    alt: "Penanganan dan stabilisasi pasien cedera kaki di atas tandu dalam kabin ambulans.",
+    caption: "Penanganan Pasien di Kabin",
+    category: "Evakuasi Pasien",
+    objectPosition: "object-[50%_48%]",
+  },
+
+  // 3. Event & Kedukaan
+  {
+    src: "/images/medic.jpeg",
+    alt: "Tenda posko MEDIC dan tim siaga Surya Ambulance di lokasi kegiatan lapangan.",
+    caption: "Posko Medis Event Lapangan",
+    category: "Event & Kedukaan",
+    objectPosition: "object-[50%_52%]",
+  },
+  {
+    src: "/images/event1.jpeg",
+    alt: "Tandu evakuasi dan tim medis Surya Ambulance bersiaga di lokasi kejuaraan olahraga.",
+    caption: "Standby Kejuaraan Olahraga",
+    category: "Event & Kedukaan",
+    objectPosition: "object-[50%_68%]",
+  },
+  {
+    src: "/images/medical-event-support.jpg",
+    alt: "Tim medis Surya Ambulance memberikan pertolongan awal di tenda medis acara.",
+    caption: "Pertolongan Pertama Acara",
+    category: "Event & Kedukaan",
+    objectPosition: "object-[50%_35%]",
+  },
+  {
+    src: "/images/jenazah-clean.webp",
+    alt: "Layanan pengantaran jenazah dengan kabin bersih, tenang, dan tertata santun.",
+    caption: "Layanan Mobil Jenazah",
+    category: "Event & Kedukaan",
+    objectPosition: "object-center",
   },
 ];
 
 export function DocumentationGallery() {
+  const [activeCategory, setActiveCategory] =
+    React.useState<GalleryCategory>("Semua");
+  const [activeIndex, setActiveIndex] = React.useState(0);
+  const [maxScrollIndex, setMaxScrollIndex] = React.useState(
+    documentationPhotos.length - 1
+  );
+  const [statusMessage, setStatusMessage] = React.useState("");
+  const [selectedIndex, setSelectedIndex] = React.useState<number | null>(null);
+  const [trackInView, setTrackInView] = React.useState(false);
+
+  const trackRef = React.useRef<HTMLDivElement>(null);
+  const prevBtnRef = React.useRef<HTMLButtonElement>(null);
+  const nextBtnRef = React.useRef<HTMLButtonElement>(null);
+  const dialogRef = React.useRef<HTMLDialogElement>(null);
+  const pressedOutsideRef = React.useRef(false);
+  const lastSettledIndexRef = React.useRef(0);
+  const pendingTargetRef = React.useRef<number | null>(null);
+  const rafRef = React.useRef<number | null>(null);
+
+  const filteredPhotos = React.useMemo(() => {
+    if (activeCategory === "Semua") return documentationPhotos;
+    return documentationPhotos.filter(
+      (photo) => photo.category === activeCategory
+    );
+  }, [activeCategory]);
+
+  const slideCount = filteredPhotos.length;
+  const selectedPhoto =
+    selectedIndex !== null ? filteredPhotos[selectedIndex] ?? null : null;
+
+  const computeMaxScrollIndex = React.useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return Math.max(0, slideCount - 1);
+    const slides = Array.from(track.children) as HTMLElement[];
+    if (slides.length === 0) return 0;
+
+    const maxScrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+    if (maxScrollLeft <= 4) return 0;
+
+    let lastReachable = 0;
+    for (let i = 0; i < slides.length; i++) {
+      if (slides[i].offsetLeft <= maxScrollLeft + 8) {
+        lastReachable = i;
+      }
+    }
+    return lastReachable;
+  }, [slideCount]);
+
+  const getNearestSlideIndex = React.useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return 0;
+    const slides = Array.from(track.children) as HTMLElement[];
+    if (slides.length === 0) return 0;
+
+    const maxIdx = computeMaxScrollIndex();
+    if (maxIdx === 0) return 0;
+
+    let nearestIdx = 0;
+    let minDistance = Infinity;
+    for (let i = 0; i <= maxIdx; i++) {
+      const distance = Math.abs(slides[i].offsetLeft - track.scrollLeft);
+      if (distance < minDistance) {
+        minDistance = distance;
+        nearestIdx = i;
+      }
+    }
+    return nearestIdx;
+  }, [computeMaxScrollIndex]);
+
+  React.useEffect(() => {
+    const updateMax = () => {
+      const maxIdx = computeMaxScrollIndex();
+      setMaxScrollIndex(maxIdx);
+      setActiveIndex((prev) => Math.min(prev, maxIdx));
+    };
+
+    const rafId = window.requestAnimationFrame(updateMax);
+    window.addEventListener("resize", updateMax);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", updateMax);
+    };
+  }, [computeMaxScrollIndex, activeCategory]);
+
+  const scrollToSlide = React.useCallback(
+    (targetIndex: number) => {
+      const track = trackRef.current;
+      if (!track) return;
+      const maxIdx = computeMaxScrollIndex();
+      const clamped = Math.max(0, Math.min(targetIndex, maxIdx));
+      const slide = track.children[clamped] as HTMLElement | undefined;
+      if (!slide) return;
+
+      pendingTargetRef.current = clamped;
+      setActiveIndex(clamped);
+
+      const prefersReduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      track.scrollTo({
+        left: slide.offsetLeft,
+        behavior: prefersReduced ? "auto" : "smooth",
+      });
+    },
+    [computeMaxScrollIndex]
+  );
+
+  // Trigger 3D tilt-zoom card cascade whenever the gallery track enters/leaves viewport
+  React.useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const id = window.requestAnimationFrame(() => setTrackInView(true));
+      return () => window.cancelAnimationFrame(id);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          setTrackInView(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -16px 0px" }
+    );
+
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, []);
+
+  // Redirect focus if Prev or Next becomes disabled at either end
+  React.useEffect(() => {
+    if (maxScrollIndex === 0) return;
+    if (activeIndex === 0 && document.activeElement === prevBtnRef.current) {
+      nextBtnRef.current?.focus();
+    } else if (
+      activeIndex >= maxScrollIndex &&
+      document.activeElement === nextBtnRef.current
+    ) {
+      prevBtnRef.current?.focus();
+    }
+  }, [activeIndex, maxScrollIndex]);
+
+  // Live marker tracking + settled-scroll status updates
+  React.useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    let debounceTimer: number | null = null;
+    const supportsScrollEnd = "onscrollend" in window;
+
+    const handleSettled = () => {
+      const nearest = getNearestSlideIndex();
+      pendingTargetRef.current = null;
+      setActiveIndex(nearest);
+      if (nearest !== lastSettledIndexRef.current) {
+        lastSettledIndexRef.current = nearest;
+        setStatusMessage(`Menampilkan foto ${nearest + 1} dari ${slideCount}`);
+      }
+    };
+
+    const handleScroll = () => {
+      if (pendingTargetRef.current === null && rafRef.current === null) {
+        rafRef.current = window.requestAnimationFrame(() => {
+          rafRef.current = null;
+          const nearest = getNearestSlideIndex();
+          setActiveIndex((prev) => (prev === nearest ? prev : nearest));
+        });
+      }
+
+      if (!supportsScrollEnd) {
+        if (debounceTimer !== null) window.clearTimeout(debounceTimer);
+        debounceTimer = window.setTimeout(handleSettled, 150);
+      }
+    };
+
+    track.addEventListener("scroll", handleScroll, { passive: true });
+    if (supportsScrollEnd) {
+      track.addEventListener("scrollend", handleSettled);
+    }
+
+    return () => {
+      track.removeEventListener("scroll", handleScroll);
+      if (supportsScrollEnd) {
+        track.removeEventListener("scrollend", handleSettled);
+      }
+      if (debounceTimer !== null) window.clearTimeout(debounceTimer);
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, [getNearestSlideIndex, slideCount]);
+
+  const handleCategoryChange = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    category: GalleryCategory
+  ) => {
+    if (e.detail > 0) {
+      e.currentTarget.blur();
+    }
+    setActiveCategory(category);
+    setActiveIndex(0);
+    setSelectedIndex(null);
+    lastSettledIndexRef.current = 0;
+    pendingTargetRef.current = null;
+    setStatusMessage("");
+    if (trackRef.current) {
+      trackRef.current.scrollTo({ left: 0, behavior: "auto" });
+    }
+  };
+
+  React.useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (selectedPhoto && !dialog.open) {
+      dialog.showModal();
+    } else if (!selectedPhoto && dialog.open) {
+      dialog.close();
+    }
+  }, [selectedPhoto]);
+
+  const closeLightbox = () => {
+    const dialog = dialogRef.current;
+    if (dialog && dialog.open) {
+      dialog.close();
+    } else {
+      setSelectedIndex(null);
+    }
+  };
+
+  const isPointerOutsideDialog = (
+    e: React.PointerEvent<HTMLDialogElement>,
+    dialog: HTMLDialogElement
+  ) => {
+    const rect = dialog.getBoundingClientRect();
+    return (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    );
+  };
+
+  const isAtStart = activeIndex <= 0;
+  const isAtEnd = activeIndex >= maxScrollIndex;
+  const markerIndices = Array.from({ length: maxScrollIndex + 1 }, (_, i) => i);
+
   return (
     <section
-      aria-label="Galeri Dokumentasi Armada dan Pelayanan"
-      className="overflow-hidden border-b border-slate-200/80 bg-white py-16 sm:py-20"
+      id="dokumentasi"
+      aria-roledescription="carousel"
+      aria-label="Galeri Dokumentasi Armada dan Kegiatan Surya Ambulance"
+      className="scroll-mt-18 bg-white py-10 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#0284C7]">
-              <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Dokumentasi Lapangan</span>
-            </div>
+          <ScrollReveal variant="left" className="max-w-2xl space-y-1.5">
             <h2 className="text-2xl font-extrabold tracking-tight text-[#0B2545] sm:text-3xl">
-              Galeri Armada &amp; Aktivitas Pelayanan
+              Dokumentasi Armada &amp; Kegiatan
             </h2>
             <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-              Potret nyata kesiapan armada, perlengkapan kabin, serta pendampingan
-              pasien dan tim medis di lapangan.
+              Geser atau pilih kategori untuk melihat dokumentasi nyata armada
+              dan pendampingan di lapangan. Ketuk foto untuk melihat detail.
             </p>
-          </div>
+          </ScrollReveal>
+
+          {/* Prev / Next controls placed before the track in DOM order */}
+          <ScrollReveal
+            variant="right"
+            delayMs={80}
+            className="flex items-center gap-2 self-start sm:self-auto"
+          >
+            <button
+              ref={prevBtnRef}
+              type="button"
+              disabled={isAtStart}
+              onClick={() => {
+                const current = pendingTargetRef.current ?? activeIndex;
+                scrollToSlide(current - 1);
+              }}
+              aria-label="Foto sebelumnya"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-[#0B2545] transition-colors hover:border-[#0369A1] hover:bg-sky-50 hover:text-[#0369A1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1] disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <button
+              ref={nextBtnRef}
+              type="button"
+              disabled={isAtEnd}
+              onClick={() => {
+                const current = pendingTargetRef.current ?? activeIndex;
+                scrollToSlide(current + 1);
+              }}
+              aria-label="Foto berikutnya"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-[#0B2545] transition-colors hover:border-[#0369A1] hover:bg-sky-50 hover:text-[#0369A1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1] disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </ScrollReveal>
         </div>
-      </div>
 
-      {/* Horizontal infinite marquee track */}
-      <div className="relative mt-10 w-full overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-white to-transparent sm:w-24"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-white to-transparent sm:w-24"
-        />
-
-        <div className="animate-gallery-marquee">
-          {[0, 1].map((groupIndex) => (
-            <div key={groupIndex} className="flex shrink-0 gap-5 pr-5">
-              {documentationPhotos.map((photo) => (
-                <figure
-                  key={`${groupIndex}-${photo.src}`}
-                  className="group relative w-64 shrink-0 overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50 shadow-xs transition-shadow hover:shadow-md sm:w-72"
+        {/* Clean Category Filter Tabs (spring pop-in entrance) */}
+        <ScrollReveal variant="pop" delayMs={110}>
+          <div
+            role="group"
+            aria-label="Filter kategori dokumentasi"
+            className="mt-4 flex flex-wrap items-center gap-2"
+          >
+            {CATEGORIES.map((category) => {
+              const selected = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={(e) => handleCategoryChange(e, category)}
+                  className={cn(
+                    "inline-flex min-h-10 items-center rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1]",
+                    selected
+                      ? "border-[#0B2545] bg-[#0B2545] text-white"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-[#0369A1] hover:text-[#0369A1]"
+                  )}
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(max-width: 640px) 256px, 288px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <figcaption className="flex items-center justify-between gap-2 px-4 py-3">
-                    <span className="truncate text-sm font-bold text-[#0B2545]">
-                      {photo.caption}
-                    </span>
-                    <span className="shrink-0 rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#0284C7]">
-                      {photo.tag}
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </ScrollReveal>
+
+        {/* Swipeable horizontal scroll-snap track (4 compact cards with 3D tilt-zoom entrance) */}
+        <div
+          ref={trackRef}
+          data-track-visible={trackInView ? "true" : "false"}
+          tabIndex={0}
+          role="group"
+          aria-label={`Daftar foto kategori ${activeCategory}`}
+          className="gallery-carousel-track mt-5 pb-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0369A1]"
+        >
+          {filteredPhotos.map((photo, index) => (
+            <figure
+              key={`${activeCategory}-${photo.src}`}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} dari ${slideCount}`}
+              style={
+                {
+                  "--card-delay": `${Math.min(index, 3) * 90}ms`,
+                } as React.CSSProperties
+              }
+              className="gallery-slide gallery-card-anim group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(11,37,69,0.04)] hover:border-[#0369A1] hover:shadow-md"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedIndex(index)}
+                aria-label={`Lihat detail foto ${photo.caption}`}
+                className="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1]"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={640}
+                    height={480}
+                    className={cn(
+                      "h-full w-full object-cover transition-transform duration-300 group-hover:scale-105",
+                      photo.objectPosition || "object-center"
+                    )}
+                  />
+                </div>
+                <figcaption className="px-3.5 py-3">
+                  <span className="block truncate text-sm font-bold text-[#0B2545] transition-colors group-hover:text-[#0369A1]">
+                    {photo.caption}
+                  </span>
+                </figcaption>
+              </button>
+            </figure>
           ))}
         </div>
+
+        {/* Visually hidden live announcement region */}
+        <p className="sr-only" role="status" aria-live="polite">
+          {statusMessage}
+        </p>
+
+        {/* Slide Markers (only shown when track is scrollable) */}
+        {markerIndices.length > 1 && (
+          <nav
+            aria-label="Pilih posisi galeri dokumentasi"
+            className="mt-4 flex items-center justify-center gap-1"
+          >
+            {markerIndices.map((index) => {
+              const isCurrent = index === activeIndex;
+              return (
+                <button
+                  key={`marker-${activeCategory}-${index}`}
+                  type="button"
+                  aria-current={isCurrent ? "true" : undefined}
+                  aria-label={`Geser ke posisi ${index + 1} dari ${markerIndices.length}`}
+                  onClick={() => scrollToSlide(index)}
+                  className="inline-flex h-7 min-w-7 items-center justify-center rounded-full p-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "block h-2 rounded-full transition-[width,background-color] duration-200",
+                      isCurrent
+                        ? "w-6 bg-[#0369A1]"
+                        : "w-2 bg-slate-300 hover:bg-slate-400"
+                    )}
+                  />
+                </button>
+              );
+            })}
+          </nav>
+        )}
       </div>
+
+      {/* Clean floating full-photo lightbox: zero wasted dark box, controls anchored to viewport edges */}
+      <dialog
+        ref={dialogRef}
+        aria-label={
+          selectedPhoto
+            ? `Pratinjau foto ${selectedPhoto.caption}`
+            : "Pratinjau foto dokumentasi"
+        }
+        closedby="any"
+        onClose={() => setSelectedIndex(null)}
+        onPointerDown={(e) => {
+          const dialog = dialogRef.current;
+          if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+          pressedOutsideRef.current = isPointerOutsideDialog(e, dialog);
+        }}
+        onPointerUp={(e) => {
+          const dialog = dialogRef.current;
+          if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+          if (pressedOutsideRef.current && isPointerOutsideDialog(e, dialog)) {
+            closeLightbox();
+          }
+          pressedOutsideRef.current = false;
+        }}
+        className="m-auto max-h-[90dvh] max-w-[84vw] overflow-visible border-0 bg-transparent p-0 shadow-none"
+      >
+        {selectedPhoto && selectedIndex !== null && (
+          <>
+            <Image
+              src={selectedPhoto.src}
+              alt={selectedPhoto.alt}
+              width={1600}
+              height={1200}
+              className="block max-h-[86dvh] w-auto max-w-[82vw] rounded-2xl object-contain shadow-2xl"
+            />
+
+            <button
+              type="button"
+              autoFocus
+              onClick={closeLightbox}
+              aria-label="Tutup pratinjau foto"
+              className="fixed right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#0B2545]/85 text-white shadow-lg backdrop-blur-xs transition-colors hover:bg-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-6 sm:top-6"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            {slideCount > 1 && (
+              <>
+                <button
+                  type="button"
+                  disabled={selectedIndex <= 0}
+                  onClick={() =>
+                    setSelectedIndex((prev) =>
+                      prev !== null && prev > 0 ? prev - 1 : prev
+                    )
+                  }
+                  aria-label="Foto sebelumnya"
+                  className="fixed left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#0B2545]/80 text-white shadow-lg backdrop-blur-xs transition-colors hover:bg-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-25 sm:left-6"
+                >
+                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  disabled={selectedIndex >= slideCount - 1}
+                  onClick={() =>
+                    setSelectedIndex((prev) =>
+                      prev !== null && prev < slideCount - 1 ? prev + 1 : prev
+                    )
+                  }
+                  aria-label="Foto berikutnya"
+                  className="fixed right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#0B2545]/80 text-white shadow-lg backdrop-blur-xs transition-colors hover:bg-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-25 sm:right-6"
+                >
+                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </>
+            )}
+          </>
+        )}
+      </dialog>
     </section>
   );
 }

@@ -28,28 +28,49 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface TestimonialItem {
+  id: string;
+  name: string;
+  serviceOrCity: string;
+  rating: number;
+  comment: string;
+  createdAt?: string;
+}
+
+const WHATSAPP_NUMBER = "6288233566104";
+
+export function buildWhatsappUrl(message?: string): string {
+  const defaultMsg =
+    "Halo Surya Ambulance, saya membutuhkan informasi atau pemesanan layanan ambulans.";
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    message || defaultMsg
+  )}`;
+}
+
 export const siteConfig = {
   name: "Surya Ambulance",
   fullName: "Surya Ambulance Medical Service & Transport",
-  tagline: "Layanan Ambulans & Transportasi Medis Terpercaya",
+  tagline: "Layanan Ambulans 24 Jam Seluruh Indonesia",
   description:
-    "Surya Ambulance Medical Service & Transport menyediakan layanan ambulans darurat, non-darurat, transportasi medis, rujukan antar kota, dan dukungan medis acara dengan respons cepat dan penuh kehati-hatian.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://surya-ambulance.example.com",
+    "Surya Ambulance melayani kebutuhan ambulans darurat, antar jemput pasien, rujukan antar kota, acara medis, hingga pengantaran jenazah ke seluruh Indonesia.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://surya-ambulance.netlify.app",
+  reviewsEndpoint: process.env.NEXT_PUBLIC_REVIEWS_ENDPOINT || "",
 
-  /**
-   * Informasi kontak dan lokasi resmi Surya Ambulance Medical Service & Transport.
-   */
   contact: {
     phoneDisplay: "0882-3356-6104",
-    phoneHref: "tel:+6288233566104",
+    phoneHref: buildWhatsappUrl(
+      "Halo Surya Ambulance, saya membutuhkan informasi layanan ambulans."
+    ),
     emergencyDisplay: "0882-3356-6104",
-    emergencyHref: "tel:+6288233566104",
-    whatsappNumber: "6288233566104",
+    emergencyHref: buildWhatsappUrl(
+      "Halo Surya Ambulance, saya membutuhkan ambulans DARURAT segera. Mohon bantuannya."
+    ),
+    whatsappNumber: WHATSAPP_NUMBER,
     whatsappDisplay: "+62 882-3356-6104",
     email: "bharatsurya35@gmail.com",
     address:
-      "Jl. Rengas Raya 195 RT 5 RW 5, Depan Bunderan, Kel. Padangsari, Kec. Banyumanik, Semarang, Jawa Tengah",
-    operationalHours: "Siaga 24 Jam / 7 Hari (Placeholder — sesuaikan jika ada jadwal khusus)",
+      "Jl. Rengas Raya 195, Padangsari, Kec. Banyumanik, Semarang, Jawa Tengah",
+    operationalHours: "Siaga 24 Jam / 7 Hari (Seluruh Indonesia)",
     googleMapsEmbedUrl:
       "https://maps.google.com/maps?q=Jl.+Rengas+Raya+195+Padangsari+Banyumanik+Semarang+Jawa+Tengah&t=&z=16&ie=UTF8&iwloc=&output=embed",
   },
@@ -61,6 +82,41 @@ export const siteConfig = {
     { label: "Kontak", href: "/kontak" },
   ],
 
+  heroHighlights: [
+    {
+      id: "ambulance-emergency",
+      title: "Ambulans Emergency",
+      subtitle: "Respon cepat 24 jam",
+      icon: "emergency" as const,
+      waMessage:
+        "Halo Surya Ambulance, saya butuh layanan Ambulans Emergency segera.",
+    },
+    {
+      id: "ambulance-non-emergency",
+      title: "Ambulans Non-Emergency",
+      subtitle: "Antar pasien terjadwal",
+      icon: "nonEmergency" as const,
+      waMessage:
+        "Halo Surya Ambulance, saya ingin pesan layanan Ambulans Non-Emergency.",
+    },
+    {
+      id: "medical-transportation",
+      title: "Medical Transportation",
+      subtitle: "Rujukan RS & antar kota",
+      icon: "transport" as const,
+      waMessage:
+        "Halo Surya Ambulance, saya butuh layanan Medical Transportation.",
+    },
+    {
+      id: "medical-event-support",
+      title: "Event & Kegiatan Medis",
+      subtitle: "Unit siaga lokasi acara",
+      icon: "event" as const,
+      waMessage:
+        "Halo Surya Ambulance, saya ingin pesan layanan Event & Kegiatan Medis.",
+    },
+  ],
+
   services: [
     {
       id: "ambulance-emergency",
@@ -69,23 +125,20 @@ export const siteConfig = {
       shortTitle: "Darurat 24 Jam",
       category: "Darurat",
       summary:
-        "Penjemputan dan evakuasi medis darurat dengan respons cepat menuju fasilitas kesehatan tujuan.",
+        "Penjemputan darurat 24 jam menuju IGD rumah sakit rujukan.",
       description:
-        "Layanan ambulans untuk kondisi mendesak yang membutuhkan penjemputan segera dari lokasi kejadian, rumah, atau fasilitas kesehatan menuju IGD rumah sakit rujukan.",
+        "Layanan ambulans darurat dengan keberangkatan prioritas untuk kondisi medis mendesak menuju IGD rumah sakit rujukan.",
       suitableFor: [
-        "Kondisi medis mendadak yang memerlukan rujukan segera ke IGD",
-        "Evakuasi pasien dari rumah atau tempat umum ke rumah sakit",
-        "Koordinasi pengantaran darurat dalam kota maupun area sekitar",
+        "Kondisi mendadak yang butuh rujukan cepat ke IGD",
+        "Evakuasi pasien dari rumah atau area umum ke rumah sakit",
       ],
       highlights: [
-        "Prioritas keberangkatan cepat",
-        "Dilengkapi tandu/stretcher standar evakuasi & tabung oksigen",
-        "Pendampingan tim operasional berpengalaman",
+        "Prioritas keberangkatan segera",
+        "Tandu standar evakuasi dan tabung oksigen siap pakai",
       ],
       iconName: "Siren",
       image: "/images/ambulance-hero.jpg",
-      imageAlt:
-        "Armada Surya Ambulance siap siaga di jalan raya dengan lampu rotator menyala",
+      imageAlt: "Unit Surya Ambulance siaga layanan darurat",
     },
     {
       id: "ambulance-non-emergency",
@@ -94,23 +147,20 @@ export const siteConfig = {
       shortTitle: "Non-Darurat",
       category: "Non-Darurat",
       summary:
-        "Transportasi pasien terjadwal untuk kontrol rutin, pulang rawat inap, atau kunjungan klinik.",
+        "Antar jemput terjadwal untuk kontrol rutin, cuci darah, atau pulang rawat inap.",
       description:
-        "Layanan antar-jemput pasien non-darurat yang mengutamakan kenyamanan, ketepatan waktu, serta keamanan posisi pasien selama perjalanan.",
+        "Transportasi pasien terjadwal dengan kabin bersih, ber-AC, dan jadwal penjemputan tepat waktu.",
       suitableFor: [
-        "Pasien pulang dari rawat inap rumah sakit menuju rumah",
-        "Jadwal kontrol rutin, fisioterapi, atau hemodialisis",
-        "Pasien dengan keterbatasan mobilitas yang memerlukan posisi berbaring",
+        "Pasien pulang dari rawat inap menuju rumah",
+        "Jadwal kontrol poli, fisioterapi, atau hemodialisis",
       ],
       highlights: [
-        "Penjadwalan fleksibel sesuai waktu janji temu",
-        "Kabin bersih, ber-AC, dan nyaman untuk pasien serta pendamping",
-        "Penjemputan tepat waktu dari kamar perawatan atau rumah",
+        "Penjadwalan fleksibel mengikuti jadwal kontrol",
+        "Kabin bersih dengan ruang nyaman bagi pendamping",
       ],
       iconName: "HeartPulse",
       image: "/images/ambulance-hospital.jpg",
-      imageAlt:
-        "Unit Surya Ambulance terparkir rapi di area lobi penjemputan rumah sakit",
+      imageAlt: "Unit Surya Ambulance di area lobi penjemputan rumah sakit",
     },
     {
       id: "medical-transportation",
@@ -119,48 +169,42 @@ export const siteConfig = {
       shortTitle: "Transportasi Medis",
       category: "Non-Darurat",
       summary:
-        "Layanan transportasi medis terencana dengan perlengkapan dasar pemantauan kenyamanan pasien.",
+        "Kendaraan medis ber-stretcher untuk lansia, pasca-operasi, atau cek medis.",
       description:
-        "Solusi mobilitas medis bagi pasien yang membutuhkan kendaraan khusus ber-stretcher maupun kursi pendamping dengan standar kebersihan kabin yang terjaga.",
+        "Kendaraan medis dengan akses tandu stabil dan dukungan oksigen portabel selama perjalanan.",
       suitableFor: [
-        "Mobilisasi pasien antar fasilitas pemeriksaan diagnostik",
-        "Pengantaran pasien lansia atau pasca-operasi",
-        "Kebutuhan transportasi medis dengan dukungan oksigen portabel",
+        "Perpindahan pasien antar fasilitas pemeriksaan medis",
+        "Mobilisasi pasien lansia atau pasca-operasi",
       ],
       highlights: [
-        "Interior kabin higienis dengan perlengkapan P3K dasar",
-        "Akses keluar-masuk tandu yang stabil dan aman",
-        "Komunikasi transparan dengan keluarga pasien",
+        "Perlengkapan P3K dasar dan oksigen portabel",
+        "Akses keluar-masuk tandu stabil dan aman",
       ],
       iconName: "Truck",
       image: "/images/ambulance-interior.jpg",
-      imageAlt:
-        "Interior kabin Surya Ambulance dilengkapi tandu pasien, tabung oksigen, dan kotak P3K",
+      imageAlt: "Interior kabin Surya Ambulance dengan tandu dan oksigen",
     },
     {
       id: "ambulance-antar-kota",
       slug: "ambulance-antar-kota",
-      title: "Ambulance Antar Kota",
-      shortTitle: "Antar Kota",
+      title: "Antar Kota & Provinsi",
+      shortTitle: "Seluruh Indonesia",
       category: "Khusus",
       summary:
-        "Layanan pengantaran pasien jarak jauh antar kota atau lintas wilayah dengan persiapan armada matang.",
+        "Rujukan dan pemulangan pasien jarak jauh ke seluruh Indonesia.",
       description:
-        "Melayani perjalanan medis jarak jauh antar kota maupun antar provinsi bagi pasien yang perlu dirujuk atau kembali ke daerah asal dengan aman dan nyaman.",
+        "Perjalanan medis jarak jauh antar kota maupun provinsi dengan persiapan rute dan armada yang matang.",
       suitableFor: [
-        "Rujukan pasien dari daerah menuju rumah sakit pusat di kota lain",
-        "Pemulangan pasien ke kampung halaman dengan pengawasan perjalanan",
-        "Perjalanan medis jarak jauh yang membutuhkan kenyamanan ekstra",
+        "Rujukan pasien menuju rumah sakit pusat di kota lain",
+        "Pemulangan pasien ke kampung halaman lintas daerah",
       ],
       highlights: [
-        "Pemeriksaan kesiapan armada dan perlengkapan sebelum berangkat",
-        "Estimasi rute dan komunikasi berkala kepada keluarga",
-        "Kenyamanan kabin untuk perjalanan durasi panjang",
+        "Jangkauan rute seluruh Indonesia",
+        "Komunikasi rute dan posisi berkala kepada keluarga",
       ],
       iconName: "MapPin",
       image: "/images/ambulance-hero.jpg",
-      imageAlt:
-        "Armada Surya Ambulance siap melayani perjalanan medis antar kota",
+      imageAlt: "Armada Surya Ambulance siap perjalanan antar kota",
     },
     {
       id: "medical-event-support",
@@ -169,241 +213,199 @@ export const siteConfig = {
       shortTitle: "Standby Acara",
       category: "Khusus",
       summary:
-        "Penyediaan unit ambulans siaga dan pos pertolongan pertama untuk acara olahraga, konser, maupun korporasi.",
+        "Unit ambulans siaga dan tim P3K untuk acara olahraga, konser, dan instansi.",
       description:
-        "Mendukung penyelenggara acara dalam menjaga kesiapsiagaan medis di lokasi kegiatan, termasuk penempatan unit ambulans standby dan area penanganan awal.",
+        "Penempatan unit ambulans siaga di lokasi kegiatan agar evakuasi medis dapat segera dilakukan bila diperlukan.",
       suitableFor: [
-        "Turnamen olahraga, maraton, dan kegiatan komunitas",
-        "Konser musik, festival, pameran, dan acara berskala besar",
-        "Kegiatan perusahaan, upacara, atau proyek lapangan",
+        "Turnamen olahraga, lari maraton, dan acara komunitas",
+        "Konser, festival, pameran, dan proyek perusahaan",
       ],
       highlights: [
-        "Unit ambulans standby di titik strategis lokasi acara",
-        "Kesiapan tandu evakuasi dan pertolongan pertama awal",
-        "Akses evakuasi cepat ke rumah sakit terdekat bila diperlukan",
+        "Unit standby di titik strategis lokasi acara",
+        "Akses cepat evakuasi ke rumah sakit terdekat",
       ],
       iconName: "ShieldCheck",
       image: "/images/medical-event-support.jpg",
-      imageAlt:
-        "Tim medis siaga Surya Ambulance memberikan penanganan awal di tenda medis acara",
+      imageAlt: "Tim medis siaga Surya Ambulance di tenda medis acara",
     },
     {
       id: "layanan-home-care",
       slug: "layanan-home-care",
-      title: "Layanan Home Care",
+      title: "Home Care",
       shortTitle: "Home Care",
       category: "Non-Darurat",
       summary:
-        "Pendampingan perawatan kesehatan dasar di rumah bagi pasien pemulihan, lansia, atau dengan mobilitas terbatas.",
+        "Pendampingan perawatan kesehatan dasar untuk pasien pemulihan di rumah.",
       description:
-        "Layanan kunjungan dan pendampingan kesehatan di rumah agar pasien tetap mendapatkan perhatian yang nyaman tanpa harus sering berpindah ke fasilitas kesehatan.",
+        "Kunjungan terjadwal ke rumah untuk pasien dengan keterbatasan mobilitas dengan privasi terjaga.",
       suitableFor: [
-        "Pasien dalam masa pemulihan pasca-rawat inap di rumah",
-        "Pendampingan perawatan dasar untuk pasien lansia",
-        "Kebutuhan kunjungan terjadwal sesuai kesepakatan keluarga",
+        "Pasien dalam masa pemulihan pasca-rawat inap",
+        "Pendampingan dasar untuk pasien lansia di rumah",
       ],
       highlights: [
-        "Kunjungan terjadwal dengan komunikasi yang jelas kepada keluarga",
-        "Mengutamakan kenyamanan dan privasi pasien di rumah",
-        "Terintegrasi dengan layanan transportasi ambulans bila diperlukan rujukan",
+        "Jadwal kunjungan fleksibel sesuai kesepakatan keluarga",
+        "Terhubung dengan armada ambulans bila perlu rujukan",
       ],
       iconName: "Home",
       image: "/images/ambulance-hospital.jpg",
-      imageAlt:
-        "Armada Surya Ambulance siap mendukung layanan kunjungan dan home care",
+      imageAlt: "Armada Surya Ambulance pendukung layanan home care",
     },
     {
       id: "layanan-cargo-jenazah",
       slug: "layanan-cargo-jenazah",
-      title: "Layanan Cargo Jenazah",
+      title: "Cargo Jenazah",
       shortTitle: "Cargo Jenazah",
       category: "Khusus",
       summary:
-        "Pengurusan transportasi dan pengiriman jenazah antar kota, antar pulau, maupun melalui jalur udara secara tertib.",
+        "Pengiriman jenazah lintas kota dan pulau melalui jalur darat, laut, dan udara.",
       description:
-        "Membantu keluarga dalam proses koordinasi pengantaran jenazah ke bandara maupun kota tujuan dengan prosedur yang rapi, hormat, dan terencana.",
+        "Membantu keluarga dalam pengantaran dan administrasi pengiriman jenazah jalur darat, laut, maupun udara.",
       suitableFor: [
-        "Pengiriman jenazah menuju daerah asal lintas kota atau lintas pulau",
-        "Koordinasi pengantaran dari rumah sakit menuju terminal kargo bandara",
-        "Kebutuhan pendampingan administrasi pengiriman jenazah",
+        "Pengiriman jenazah ke daerah asal lintas pulau",
+        "Pengantaran dari rumah sakit menuju kargo bandara",
       ],
       highlights: [
-        "Koordinasi alur penjemputan dan pengantaran yang tertib",
-        "Armada khusus yang bersih dan terjaga",
-        "Komunikasi transparan kepada pihak keluarga sepanjang proses",
+        "Koordinasi administrasi dan rute pengiriman yang tertib",
+        "Armada bersih khusus pengantaran jarak jauh",
       ],
       iconName: "Plane",
       image: "/images/ambulance-side.jpg",
-      imageAlt:
-        "Armada Surya Ambulance siap melayani pengantaran dan cargo jenazah",
+      imageAlt: "Unit Surya Ambulance layanan cargo jenazah",
     },
     {
       id: "layanan-kedukaan",
       slug: "layanan-kedukaan",
-      title: "Layanan Kedukaan",
+      title: "Mobil Jenazah & Kedukaan",
       shortTitle: "Kedukaan",
       category: "Khusus",
       summary:
-        "Layanan pengantaran jenazah dan pendampingan transportasi kedukaan dari rumah sakit atau rumah duka dengan penuh hormat.",
+        "Pengantaran jenazah dari rumah sakit ke rumah duka, kediaman, atau pemakaman.",
       description:
-        "Mendampingi keluarga pada masa duka dengan menyediakan layanan ambulans jenazah yang tertib, tenang, dan menghormati adat serta kebutuhan keluarga.",
+        "Pendampingan transportasi kedukaan dalam kota maupun luar kota dengan pelayanan yang tenang dan santun.",
       suitableFor: [
-        "Pengantaran jenazah dari rumah sakit menuju rumah duka atau kediaman",
-        "Pengantaran menuju tempat pemakaman dalam kota maupun luar kota",
-        "Koordinasi kebutuhan transportasi keluarga pada saat kedukaan",
+        "Pengantaran dari rumah sakit menuju rumah duka atau kediaman",
+        "Pengantaran menuju lokasi pemakaman dalam dan luar kota",
       ],
       highlights: [
-        "Pelayanan yang santun, tenang, dan penuh empati",
-        "Kabin kendaraan bersih dan terawat",
-        "Ketepatan waktu penjemputan sesuai jadwal keluarga",
+        "Pelayanan tenang, santun, dan tepat waktu",
+        "Kabin bersih serta terawat",
       ],
       iconName: "HeartHandshake",
       image: "/images/ambulance-hero.jpg",
-      imageAlt:
-        "Unit Surya Ambulance siap melayani kebutuhan transportasi kedukaan",
+      imageAlt: "Unit Surya Ambulance layanan transportasi kedukaan",
     },
     {
       id: "layanan-tim-medis",
       slug: "layanan-tim-medis",
-      title: "Layanan Tim Medis",
+      title: "Pendampingan Tim Medis",
       shortTitle: "Tim Medis",
       category: "Khusus",
       summary:
-        "Penyediaan tim medis pendamping untuk kebutuhan evakuasi pasien, perjalanan jarak jauh, maupun kegiatan khusus.",
+        "Tenaga medis pendamping untuk rujukan jarak jauh dan kegiatan lapangan.",
       description:
-        "Layanan penyediaan personel medis pendamping yang bekerja sama dengan armada Surya Ambulance untuk menjaga kondisi dan kenyamanan pasien selama perjalanan atau kegiatan.",
+        "Personel medis pendamping bersama armada Surya Ambulance untuk menjaga kondisi pasien selama perjalanan.",
       suitableFor: [
-        "Pendampingan pasien selama perjalanan rujukan atau antar kota",
-        "Dukungan tim medis lapangan untuk kegiatan instansi dan komunitas",
-        "Koordinasi penanganan awal bersama unit ambulans siaga",
+        "Pendampingan pasien selama perjalanan rujukan jarak jauh",
+        "Dukungan tim medis lapangan untuk kegiatan instansi",
       ],
       highlights: [
-        "Koordinasi terpadu antara pengemudi dan tim pendamping",
-        "Fokus pada pemantauan kenyamanan dan keselamatan pasien",
-        "Dapat disesuaikan dengan kebutuhan acara atau perjalanan",
+        "Koordinasi langsung antara pengemudi dan tim medis",
+        "Pemantauan kenyamanan pasien sepanjang perjalanan",
       ],
       iconName: "Stethoscope",
       image: "/images/medical-event-support.jpg",
-      imageAlt:
-        "Tim medis Surya Ambulance bertugas memberikan pendampingan di lapangan",
+      imageAlt: "Tim medis pendamping Surya Ambulance",
     },
   ] satisfies ServiceItem[],
 
   advantages: [
     {
-      title: "Respons Cepat & Terkoordinasi",
-      description:
-        "Alur komunikasi pemesanan yang ringkas agar tim dapat segera menyiapkan keberangkatan sesuai kebutuhan darurat maupun terjadwal.",
+      title: "Respons Cepat WA",
+      description: "Koordinasi langsung ke tim siaga tanpa alur berbelit.",
     },
     {
-      title: "Kebersihan & Kesiapan Kabin",
-      description:
-        "Setiap unit dibersihkan secara berkala dan diperiksa kelengkapan dasarnya seperti tandu, tabung oksigen, dan kotak P3K sebelum bertugas.",
+      title: "Kabin Siap Pakai",
+      description: "Tandu, tabung oksigen, dan P3K rutin dicek sebelum jalan.",
     },
     {
-      title: "Pengemudi & Kru Berdedikasi",
-      description:
-        "Mengutamakan etika pelayanan medis, berkendara stabil demi kenyamanan pasien, serta komunikasi yang santun kepada keluarga.",
+      title: "Seluruh Indonesia",
+      description: "Melayani dalam kota, lintas provinsi, hingga antar pulau.",
     },
     {
-      title: "Transparansi Informasi Layanan",
-      description:
-        "Estimasi rute, jenis layanan, dan kebutuhan perjalanan diinformasikan secara jelas sejak awal sebelum unit diberangkatkan.",
+      title: "Biaya Transparan",
+      description: "Estimasi rute dan tarif disampaikan jelas di awal.",
     },
   ],
 
   serviceAreas: [
     {
-      region: "Semarang & Sekitarnya",
-      coverage: "Penjemputan & pengantaran di Banyumanik, Kota Semarang, serta wilayah penyangga sekitar.",
+      region: "Jabodetabek & Pulau Jawa",
+      coverage: "Penjemputan darurat, kontrol RS, dan rujukan antar kota.",
     },
     {
-      region: "Rujukan Antar Rumah Sakit",
-      coverage: "Koordinasi transfer pasien antar klinik, puskesmas, dan rumah sakit rujukan.",
+      region: "Sumatera, Bali & Nusa Tenggara",
+      coverage: "Pengantaran pasien dan kedukaan jalur darat & penyeberangan.",
     },
     {
-      region: "Layanan Antar Kota & Provinsi",
-      coverage: "Pengantaran jarak jauh terencana sesuai kesepakatan rute dan jadwal.",
+      region: "Kalimantan, Sulawesi & Papua",
+      coverage: "Koordinasi rujukan lanjutan dan kargo jenazah udara & laut.",
     },
     {
-      region: "Standby Lokasi Acara",
-      coverage: "Penempatan unit siaga di venue acara olahraga, konser, maupun kegiatan instansi.",
+      region: "Standby Event Nasional",
+      coverage: "Unit ambulans siaga dan tim medis untuk acara & instansi.",
     },
   ],
 
   bookingSteps: [
     {
       step: "01",
-      title: "Hubungi atau Isi Form",
+      title: "Klik Layanan atau WhatsApp",
       description:
-        "Sampaikan kebutuhan melalui tombol panggilan darurat, WhatsApp, atau formulir pemesanan online.",
+        "Pilih tombol darurat atau klik kartu layanan sesuai kebutuhan agar langsung terhubung ke chat WhatsApp.",
     },
     {
       step: "02",
-      title: "Konfirmasi Lokasi & Layanan",
+      title: "Kirim Lokasi & Tujuan",
       description:
-        "Tim kami memverifikasi titik jemput, lokasi tujuan, jenis layanan, serta waktu keberangkatan.",
+        "Informasikan titik penjemputan, rumah sakit atau kota tujuan, serta jadwal keberangkatan.",
     },
     {
       step: "03",
-      title: "Persiapan & Keberangkatan Unit",
+      title: "Unit Siap Berangkat",
       description:
-        "Armada yang sesuai disiapkan beserta perlengkapan standar, lalu segera meluncur ke titik jemput.",
+        "Tim menyiapkan armada beserta perlengkapan kabin sesuai kondisi perjalanan dan segera menuju lokasi.",
     },
     {
       step: "04",
-      title: "Pengantaran Aman ke Tujuan",
+      title: "Pengantaran Sampai Tujuan",
       description:
-        "Pasien diantar dengan aman dan nyaman hingga proses serah terima di lokasi tujuan selesai.",
+        "Pasien diantar dengan aman dan stabil hingga proses serah terima di lokasi tujuan selesai.",
     },
   ],
 
-  testimonials: [
-    {
-      quote:
-        "Contoh ulasan placeholder: Proses koordinasi penjemputan dari rumah sakit ke rumah berjalan tertib, kabin ambulans bersih, dan pengemudi berkendara dengan sangat hati-hati.",
-      author: "Keluarga Pasien — Contoh Testimoni (Placeholder)",
-      context: "Layanan Ambulance Non-Emergency",
-    },
-    {
-      quote:
-        "Contoh ulasan placeholder: Tim sangat membantu saat kami membutuhkan pemindahan pasien antar kota. Komunikasi jelas sejak awal hingga pasien tiba dengan selamat.",
-      author: "Koordinator Keluarga — Contoh Testimoni (Placeholder)",
-      context: "Layanan Ambulance Antar Kota",
-    },
-    {
-      quote:
-        "Contoh ulasan placeholder: Kehadiran unit siaga selama acara berlangsung memberikan rasa aman bagi panitia dan peserta. Koordinasi di lapangan berjalan lancar.",
-      author: "Panitia Penyelenggara Acara — Contoh Testimoni (Placeholder)",
-      context: "Layanan Medical Event Support",
-    },
-  ],
+  // Live reviews are loaded from Google Sheets (NEXT_PUBLIC_REVIEWS_ENDPOINT)
+  testimonials: [] as TestimonialItem[],
 
   faqs: [
     {
-      question: "Bagaimana cara memesan ambulans dengan cepat?",
+      question: "Apakah melayani penjemputan di malam hari atau hari libur?",
       answer:
-        "Untuk kondisi mendesak, silakan langsung menekan tombol Panggilan Darurat atau WhatsApp agar terhubung dengan tim kami. Untuk kebutuhan terjadwal, Anda juga dapat mengisi formulir di halaman Booking Ambulance.",
+        "Ya, Surya Ambulance siaga 24 jam setiap hari termasuk malam hari dan tanggal merah. Hubungi WhatsApp kami untuk cek kesiapan unit terdekat.",
+    },
+    {
+      question: "Apakah bisa melayani pengantaran ke luar kota atau luar pulau?",
+      answer:
+        "Bisa. Kami melayani rujukan antar kota, lintas provinsi di seluruh Indonesia, serta pengurusan kargo jenazah jalur darat, laut, dan udara.",
+    },
+    {
+      question: "Apakah keluarga boleh ikut mendampingi pasien di dalam kabin?",
+      answer:
+        "Boleh. Tersedia kursi pendamping di dalam kabin agar keluarga dapat menemani pasien dengan nyaman selama perjalanan.",
     },
     {
       question: "Informasi apa saja yang perlu disiapkan saat memesan?",
       answer:
-        "Cukup siapkan nama pemesan, nomor telepon aktif, lokasi penjemputan yang jelas, lokasi tujuan, serta waktu yang diinginkan. Anda juga dapat menambahkan catatan umum kebutuhan transportasi seperti penggunaan tandu atau pendamping.",
-    },
-    {
-      question: "Apakah melayani penjemputan di luar jam kerja atau malam hari?",
-      answer:
-        "Ketersediaan layanan mengikuti jadwal operasional yang berlaku (saat ini tercantum sebagai placeholder siaga 24 jam). Silakan hubungi kontak resmi untuk konfirmasi ketersediaan unit secara langsung.",
-    },
-    {
-      question: "Apakah melayani pengantaran pasien antar kota?",
-      answer:
-        "Ya, kami menyediakan layanan Ambulance Antar Kota untuk kebutuhan rujukan maupun pemulangan pasien jarak jauh dengan persiapan armada dan rute yang terencana.",
-    },
-    {
-      question: "Apakah keluarga diperbolehkan mendampingi pasien di dalam ambulans?",
-      answer:
-        "Umumnya tersedia ruang untuk pendamping keluarga di dalam kabin sesuai kapasitas unit agar tetap aman dan tidak mengganggu ruang kerja serta kenyamanan pasien.",
+        "Cukup kirim nama pemesan, alamat penjemputan, lokasi tujuan, kondisi umum pasien (butuh tandu/oksigen atau tidak), dan jadwal keberangkatan via WhatsApp.",
     },
   ] satisfies FaqItem[],
 };

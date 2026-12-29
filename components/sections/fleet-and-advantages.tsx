@@ -1,84 +1,106 @@
+import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
+import {
+  MessageCircle,
+  ShieldCheck,
+  MapPinned,
+  ReceiptText,
+  ArrowRight,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { Reveal } from "@/components/motion/reveal";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
+
+const advantageIcons = [MessageCircle, ShieldCheck, MapPinned, ReceiptText];
 
 export function FleetAndAdvantages() {
   return (
-    <section className="border-y border-slate-200/80 bg-slate-50 py-16 sm:py-20">
+    <section
+      id="tentang-kami"
+      className="scroll-mt-18 relative overflow-hidden border-y border-sky-100/90 bg-[#F7FBFF] py-10 sm:py-14 lg:py-16"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left: Visual gallery of real fleet & interior */}
-          <div className="lg:col-span-6">
-            <Reveal>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                  <Image
-                    src="/images/ambulance-interior.jpg"
-                    alt="Interior kabin Surya Ambulance dilengkapi tandu pasien, tabung oksigen, kotak P3K, dan APAR"
-                    fill
-                    sizes="(max-width: 1024px) 50vw, 25vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="grid grid-rows-2 gap-4">
-                  <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                    <Image
-                      src="/images/ambulance-hospital.jpg"
-                      alt="Unit Surya Ambulance bersiaga di area penjemputan rumah sakit"
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 25vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                    <Image
-                      src="/images/medical-event-support.jpg"
-                      alt="Tim medis Surya Ambulance siaga di tenda pertolongan pertama acara"
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 25vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left column: aligned to max-w-7xl margin, feathered on all edges to melt seamlessly into #F7FBFF */}
+          <ScrollReveal variant="left" className="lg:col-span-5">
+            <div className="relative aspect-[16/11] w-full overflow-hidden">
+              <Image
+                src="/images/petugas-surya.webp"
+                alt="Petugas Surya Ambulance berseragam resmi menyiapkan tandu di bagian belakang unit ambulans"
+                fill
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="object-cover object-[50%_20%]"
+              />
+              {/* Feathered edges melting into #F7FBFF so there is no rectangular box outline */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F7FBFF] via-transparent via-18% to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#F7FBFF] via-transparent via-22% to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F7FBFF] via-transparent via-18% to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#F7FBFF] via-transparent via-22% to-transparent"
+              />
+            </div>
+          </ScrollReveal>
 
-          {/* Right: Keunggulan Perusahaan */}
-          <div className="lg:col-span-6 space-y-6">
-            <Reveal>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#0284C7]">
-                Keunggulan Layanan
-              </p>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B2545] sm:text-3xl">
-                Mengapa Mempercayakan Perjalanan Medis kepada Surya Ambulance?
+          {/* Right column: aligned to the same max-w-7xl right margin */}
+          <div className="lg:col-span-7">
+            <ScrollReveal variant="up" className="space-y-2.5">
+              <h2 className="text-2xl font-extrabold tracking-tight text-[#0B2545] sm:text-3xl">
+                Tentang Surya Ambulance
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Setiap perjalanan pasien membutuhkan ketenangan, kesiapan armada,
-                dan komunikasi yang jelas bagi keluarga maupun tenaga medis terkait.
+              <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                Berbasis di Semarang dan siaga 24 jam, kami melayani ambulans
+                darurat, antar jemput pasien, rujukan antar kota, hingga layanan
+                kedukaan ke seluruh Indonesia.
               </p>
-            </Reveal>
+            </ScrollReveal>
 
-            <div className="space-y-4 pt-2">
-              {siteConfig.advantages.map((item, idx) => (
-                <Reveal key={item.title} delay={idx * 0.05}>
-                  <div className="flex items-start gap-3.5 rounded-xl border border-slate-200/80 bg-white p-4">
-                    <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#0284C7]"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <h3 className="text-sm font-bold text-[#0B2545] sm:text-base">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                        {item.description}
-                      </p>
+            <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              {siteConfig.advantages.map((item, idx) => {
+                const Icon = advantageIcons[idx] ?? ShieldCheck;
+                return (
+                  <ScrollReveal
+                    key={item.title}
+                    variant="card"
+                    delayMs={idx * 80}
+                    className="h-full"
+                  >
+                    <div className="flex h-full items-start gap-3 rounded-xl border border-sky-100/90 bg-white/95 p-4 shadow-[0_1px_3px_rgba(11,37,69,0.04)]">
+                      <Icon
+                        className="mt-0.5 h-5 w-5 shrink-0 text-[#0369A1]"
+                        strokeWidth={1.85}
+                        aria-hidden="true"
+                      />
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-bold text-[#0B2545]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-0.5 text-xs leading-relaxed text-slate-600 sm:text-[13px]">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </Reveal>
-              ))}
+                  </ScrollReveal>
+                );
+              })}
+            </div>
+
+            <div className="mt-5">
+              <Link
+                href="/tentang-kami"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#0369A1] transition-colors hover:text-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1]"
+              >
+                <span>Selengkapnya tentang Surya Ambulance</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>

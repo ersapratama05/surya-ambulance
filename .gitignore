@@ -42,3 +42,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI Agent skills & rules lokal
+.agents/
+skills-lock.json
+
+# Dokumen rancangan & draft lokal
+*.docx
+*.pdf
+docs/
+

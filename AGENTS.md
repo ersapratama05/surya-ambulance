@@ -1,3 +1,20 @@
+## Aturan Wajib Anti-Slop & UI Engineering
+
+- Sebelum membangun, mengubah, atau mengaudit UI, **wajib membaca**:
+  1. `DESIGN.md` di root repo untuk arah visual, palet biru medis, tipografi, dan dial (`ENERGY / RHYTHM / MOTION`).
+  2. `.agents/skills/antislop/SKILL.md` serta skill pendukungnya (`antislop-ui`, `antislop-copywriting`, `antislop-layoutmobile`, `antislop-human`, `antislop-code`).
+  3. `.agents/rules/surya-ambulance-rules.md` untuk aturan teknis khusus Surya Ambulance.
+- Seluruh komponen UI wajib lulus **Delivery Gate** di `antislop` sebelum dinyatakan selesai (tanpa teks placeholder tersisa, tanpa em dash di copy UI, semua kontrol interaktif diuji klik, dan layout mobile bebas tabrakan).
+
+## Aturan Wajib Workflow & Deployment (Test Lokal Dulu)
+
+- **DILARANG langsung deploy ke produksi / Netlify** (termasuk `git push` yang memicu live deploy) setelah selesai mengedit kode, **kecuali** user secara eksplisit memerintahkan deploy.
+- Setelah coding serta verifikasi `npm run lint`, `npx tsc --noEmit`, dan `npm run build` selesai di lokal, **berhenti sebelum deploy** agar user dapat menguji tampilan dan fitur rating di `localhost` terlebih dahulu.
+
+## Aturan Wajib Versioning Rilis
+
+- Setiap rilis ke produksi setelah mendapat persetujuan user, naikkan versi di `package.json` dan `package-lock.json` (`npm version patch --no-git-tag-version` atau `minor`), buat tag `vX.Y.Z`, lalu push dengan `--follow-tags`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
