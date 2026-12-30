@@ -78,8 +78,8 @@ const operationalStandards = [
 export default function TentangKamiPage() {
   return (
     <div className="bg-white">
-      {/* 1. Lanjutan dari Tentang Surya Ambulance — background putih dengan garis biru-merah terpisah di belakang cutout petugas */}
-      <section className="relative overflow-hidden border-b border-sky-100/90 bg-white pt-22 sm:pt-24 lg:pt-24">
+      {/* 1. Lanjutan dari Tentang Surya Ambulance — full 1 layar di desktop, konten terpusat vertikal & cutout menempel rapi di tepi bawah */}
+      <section className="relative overflow-hidden border-b border-sky-100/90 bg-white pt-22 sm:pt-24 lg:flex lg:min-h-[100dvh] lg:flex-col lg:pt-18">
         {/* Background putih menyatu + garis diagonal biru & merah terpisah seperti hero utama */}
         <div
           aria-hidden="true"
@@ -90,17 +90,17 @@ export default function TentangKamiPage() {
 
           {/* Garis biru & merah terpisah di latar belakang kanan atas */}
           <div className="hidden lg:block">
-            <div className="absolute -top-14 right-[19%] h-84 w-24 rotate-[34deg] bg-gradient-to-b from-[#3B82F6]/85 via-[#60A5FA]/50 to-transparent" />
-            <div className="absolute top-6 right-[17.5%] h-48 w-2.5 rotate-[34deg] bg-[#DC2626]/90" />
-            <div className="absolute top-44 -right-12 h-16 w-88 -rotate-[28deg] bg-[#DC2626]" />
-            <div className="absolute top-28 -right-10 h-14 w-88 -rotate-[28deg] bg-[#0284C7]/90" />
+            <div className="absolute -top-14 right-[19%] h-96 w-24 rotate-[34deg] bg-gradient-to-b from-[#3B82F6]/85 via-[#60A5FA]/50 to-transparent" />
+            <div className="absolute top-6 right-[17.5%] h-52 w-2.5 rotate-[34deg] bg-[#DC2626]/90" />
+            <div className="absolute top-48 -right-12 h-16 w-96 -rotate-[28deg] bg-[#DC2626]" />
+            <div className="absolute top-32 -right-10 h-14 w-96 -rotate-[28deg] bg-[#0284C7]/90" />
           </div>
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="hero-animate grid grid-cols-1 items-end gap-5 lg:grid-cols-12 lg:gap-10">
-            {/* Left: Heading, Profile Copy, and Desktop Highlights */}
-            <div className="pt-1 pb-2 lg:col-span-6 lg:self-center lg:py-12">
+        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 sm:px-6 lg:px-8">
+          <div className="hero-animate grid flex-1 grid-cols-1 items-end gap-5 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+            {/* Left: Heading, Profile Copy, and Desktop Highlights — centered vertically in 100dvh */}
+            <div className="pt-1 pb-2 lg:col-span-6 lg:flex lg:flex-col lg:justify-center lg:py-8">
               <div className="space-y-3">
                 <h1 className="hero-anim-title text-[24px] font-extrabold leading-[1.18] tracking-tight text-[#0B2545] sm:text-3xl lg:text-[2.6rem] lg:leading-[1.15]">
                   Tentang{" "}
@@ -155,9 +155,9 @@ export default function TentangKamiPage() {
               </div>
             </div>
 
-            {/* Right: Cutout transparan petugas & ambulans */}
-            <div className="hero-anim-car lg:col-span-6 lg:self-end">
-              <div className="relative mx-auto w-full max-w-[560px] lg:mr-0 lg:ml-auto">
+            {/* Right: Cutout transparan petugas & ambulans — sejajar vertikal tengah dengan teks kiri */}
+            <div className="hero-anim-car lg:col-span-6 lg:flex lg:items-center">
+              <div className="relative mx-auto w-full max-w-[560px] lg:mr-0 lg:ml-auto lg:max-w-[580px]">
                 <Image
                   src="/images/petugas-surya-cutout.webp"
                   alt="Petugas Surya Ambulance berseragam resmi menyiapkan tandu di bagian belakang unit ambulans"
@@ -166,7 +166,7 @@ export default function TentangKamiPage() {
                   priority
                   fetchPriority="high"
                   sizes="(min-width: 1024px) 46vw, 100vw"
-                  className="block h-auto w-full object-contain object-bottom drop-shadow-[0_12px_24px_rgba(11,37,69,0.12)]"
+                  className="block h-auto w-full object-contain drop-shadow-[0_12px_24px_rgba(11,37,69,0.12)] lg:[mask-image:linear-gradient(to_bottom,black_86%,transparent_100%)]"
                 />
               </div>
 
