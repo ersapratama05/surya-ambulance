@@ -13,10 +13,10 @@ import {
   Plane,
   HeartHandshake,
   Stethoscope,
+  ChevronRight,
   Check,
-  ChevronDown,
+  X,
   MessageCircle,
-  ArrowRight,
 } from "lucide-react";
 import { siteConfig, buildWhatsappUrl, type ServiceItem } from "@/config/site";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
@@ -51,18 +51,52 @@ const iconMap: Record<
 export function ServicesCatalog() {
   const [activeFilter, setActiveFilter] =
     React.useState<ServiceFilter>("Semua");
-  const [expandedCards, setExpandedCards] = React.useState<
-    Record<string, boolean>
-  >({});
-
-  const toggleCardHighlights = (id: string) => {
-    setExpandedCards((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
+  const [selectedService, setSelectedService] =
+    React.useState<ServiceItem | null>(null);
+  const dialogRef = React.useRef<HTMLDialogElement>(null);
+  const pressedOutsideRef = React.useRef(false);
 
   const filteredServices = React.useMemo(() => {
     if (activeFilter === "Semua") return siteConfig.services;
     return siteConfig.services.filter((s) => s.category === activeFilter);
   }, [activeFilter]);
+
+  React.useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (selectedService && !dialog.open) {
+      dialog.showModal();
+    } else if (!selectedService && dialog.open) {
+      dialog.close();
+    }
+  }, [selectedService]);
+
+  const closeServiceModal = () => {
+    const dialog = dialogRef.current;
+    if (dialog && dialog.open) {
+      dialog.close();
+    } else {
+      setSelectedService(null);
+    }
+  };
+
+  const isPointerOutsideDialog = (
+    e: React.PointerEvent<HTMLDialogElement>,
+    dialog: HTMLDialogElement
+  ) => {
+    const rect = dialog.getBoundingClientRect();
+    return (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    );
+  };
+
+  const SelectedIcon = selectedService
+    ? iconMap[selectedService.iconName]
+    : null;
+  const selectedIsEmergency = selectedService?.category === "Darurat";
 
   return (
     <section className="border-b border-sky-100/90 bg-[#F7FBFF] pt-22 pb-12 sm:pt-26 sm:pb-16">
@@ -75,7 +109,7 @@ export function ServicesCatalog() {
               <span className="text-[#0369A1]">Transportasi Medis</span>
             </h1>
             <p className="hero-anim-desc text-pretty text-[13px] leading-relaxed text-slate-600 sm:text-base">
-              Pilih layanan untuk pesan langsung via WhatsApp.
+              Pilih layanan untuk melihat detail dan pesan via WhatsApp.
             </p>
           </div>
 
@@ -109,13 +143,11 @@ export function ServicesCatalog() {
           </div>
         </div>
 
-        {/* Service Cards: crisp white cards lifted over #F7FBFF with subtle emergency accent */}
+        {/* Clean Interactive Service Cards — click any card to open Service Detail Modal */}
         <div className="mt-6 grid grid-cols-1 gap-3.5 sm:mt-7 sm:gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {filteredServices.map((service, index) => {
             const Icon = iconMap[service.iconName];
             const isEmergency = service.category === "Darurat";
-            const isExpanded = Boolean(expandedCards[service.id]);
-            const highlightsId = `service-highlights-${service.id}`;
 
             return (
               <ScrollReveal
@@ -124,148 +156,179 @@ export function ServicesCatalog() {
                 delayMs={Math.min(index, 5) * 60}
                 className="h-full"
               >
-                <article
+                <button
+                  type="button"
+                  onClick={() => setSelectedService(service)}
                   className={cn(
-                    "flex h-full flex-col justify-between rounded-2xl border bg-white p-4 shadow-[0_2px_10px_rgba(11,37,69,0.04)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(11,37,69,0.08)] sm:p-5",
+                    "group flex h-full w-full items-start gap-3.5 rounded-2xl border bg-white p-5 text-left shadow-[0_2px_10px_rgba(11,37,69,0.04)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(11,37,69,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2",
                     isEmergency
-                      ? "border-red-200/90 border-t-2 border-t-[#DC2626] hover:border-[#DC2626]/70"
-                      : "border-sky-100/90 hover:border-[#0369A1]/50"
+                      ? "border-red-200/90 border-t-2 border-t-[#DC2626] hover:border-[#DC2626]/70 focus-visible:outline-[#DC2626]"
+                      : "border-sky-100/90 hover:border-[#0369A1]/60 focus-visible:outline-[#0369A1]"
                   )}
                 >
-                  <div>
-                    <div className="flex items-start gap-3">
-                      <Icon
-                        className={cn(
-                          "mt-0.5 h-6 w-6 shrink-0 sm:h-7 sm:w-7",
-                          isEmergency ? "text-[#DC2626]" : "text-[#0369A1]"
-                        )}
-                        strokeWidth={1.75}
+                  <Icon
+                    className={cn(
+                      "mt-0.5 h-7 w-7 shrink-0 transition-transform duration-200 group-hover:scale-105",
+                      isEmergency ? "text-[#DC2626]" : "text-[#0369A1]"
+                    )}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <h2 className="text-[15px] font-bold leading-snug text-[#0B2545] transition-colors group-hover:text-[#0369A1] sm:text-base">
+                        {service.title}
+                      </h2>
+                      <ChevronRight
+                        className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#0369A1]"
                         aria-hidden="true"
                       />
-                      <div className="min-w-0 flex-1">
-                        <h2 className="text-[15px] font-bold leading-snug text-[#0B2545] sm:text-base">
-                          {service.title}
-                        </h2>
-                        <p className="mt-1 text-[13px] leading-relaxed text-slate-600 sm:text-sm">
-                          {service.summary}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        aria-expanded={isExpanded}
-                        aria-controls={highlightsId}
-                        aria-label={
-                          isExpanded
-                            ? `Tutup detail ${service.title}`
-                            : `Lihat detail ${service.title}`
-                        }
-                        onClick={() => toggleCardHighlights(service.id)}
-                        className={cn(
-                          "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1] sm:hidden",
-                          isExpanded
-                            ? "border-[#0369A1] bg-[#0369A1] text-white"
-                            : "border-slate-200 bg-slate-50 text-slate-600 hover:border-sky-200 hover:bg-sky-50 hover:text-[#0369A1]"
-                        )}
-                      >
-                        <ChevronDown
-                          className={cn(
-                            "h-4 w-4 transition-transform duration-200",
-                            isExpanded && "rotate-180"
-                          )}
-                          aria-hidden="true"
-                        />
-                      </button>
                     </div>
-
-                    {/* Mobile expandable facility highlights */}
-                    <div
-                      id={highlightsId}
-                      className={cn(
-                        "grid transition-[grid-template-rows,opacity] duration-200 ease-out sm:hidden",
-                        isExpanded
-                          ? "grid-rows-[1fr] opacity-100"
-                          : "grid-rows-[0fr] opacity-0"
-                      )}
-                    >
-                      <div className="overflow-hidden">
-                        <ul className="mt-3 space-y-1.5 border-t border-slate-100 pt-2.5 text-xs leading-relaxed text-slate-600">
-                          {service.highlights.map((item) => (
-                            <li key={item} className="flex items-start gap-2">
-                              <Check
-                                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0369A1]"
-                                aria-hidden="true"
-                              />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    {/* Desktop & tablet always-visible highlights */}
-                    <ul className="mt-3.5 hidden space-y-1.5 border-t border-slate-100 pt-3.5 text-xs leading-relaxed text-slate-600 sm:block">
-                      {service.highlights.map((item) => (
-                        <li key={item} className="flex items-start gap-2">
-                          <Check
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0369A1]"
-                            aria-hidden="true"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600 sm:text-sm">
+                      {service.summary}
+                    </p>
                   </div>
-
-                  <div
-                    className={cn(
-                      "mt-4",
-                      !isEmergency && "border-t border-slate-100 pt-3"
-                    )}
-                  >
-                    {isEmergency ? (
-                      <a
-                        href={buildWhatsappUrl(
-                          `Halo Surya Ambulance, saya membutuhkan layanan ${service.title} segera. Mohon bantuannya.`
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#DC2626] px-4 py-2 text-[13px] font-bold text-white transition-colors hover:bg-[#B91C1C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626] sm:text-sm"
-                      >
-                        <MessageCircle
-                          className="h-4 w-4 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>Panggil Darurat WA</span>
-                      </a>
-                    ) : (
-                      <a
-                        href={buildWhatsappUrl(
-                          `Halo Surya Ambulance, saya ingin memesan layanan ${service.title}.`
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group inline-flex min-h-9 w-full items-center justify-between rounded-lg py-1 text-[13px] font-bold text-[#0369A1] transition-colors hover:text-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1] sm:text-sm"
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          <MessageCircle
-                            className="h-4 w-4 shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>Pesan via WhatsApp</span>
-                        </span>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    )}
-                  </div>
-                </article>
+                </button>
               </ScrollReveal>
             );
           })}
         </div>
       </div>
+
+      {/* Native accessible Service Detail Modal (matches Beranda) */}
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="catalog-service-modal-title"
+        closedby="any"
+        onClose={() => setSelectedService(null)}
+        onPointerDown={(e) => {
+          const dialog = dialogRef.current;
+          if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+          pressedOutsideRef.current = isPointerOutsideDialog(e, dialog);
+        }}
+        onPointerUp={(e) => {
+          const dialog = dialogRef.current;
+          if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+          if (pressedOutsideRef.current && isPointerOutsideDialog(e, dialog)) {
+            closeServiceModal();
+          }
+          pressedOutsideRef.current = false;
+        }}
+        className="m-auto w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 shadow-2xl"
+      >
+        {selectedService && SelectedIcon && (
+          <div>
+            {/* Modal Header */}
+            <div
+              className={
+                selectedIsEmergency
+                  ? "flex items-center justify-between gap-4 border-b border-red-100 bg-red-50/40 px-5 py-4 sm:px-7 sm:py-5"
+                  : "flex items-center justify-between gap-4 border-b border-sky-100 bg-[#F8FBFF] px-5 py-4 sm:px-7 sm:py-5"
+              }
+            >
+              <div className="flex items-center gap-3.5">
+                <SelectedIcon
+                  className={
+                    selectedIsEmergency
+                      ? "h-8 w-8 shrink-0 text-[#DC2626]"
+                      : "h-8 w-8 shrink-0 text-[#0369A1]"
+                  }
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <h1
+                  id="catalog-service-modal-title"
+                  className="text-lg font-extrabold leading-tight text-[#0B2545] sm:text-xl"
+                >
+                  {selectedService.title}
+                </h1>
+              </div>
+
+              <button
+                type="button"
+                onClick={closeServiceModal}
+                aria-label="Tutup detail layanan"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1]"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="space-y-5 px-5 py-5 sm:px-7 sm:py-6">
+              <p className="text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+                {selectedService.description}
+              </p>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-slate-200/80 bg-[#F8FBFF]/75 p-4">
+                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0B2545]">
+                    Cocok untuk
+                  </h2>
+                  <ul className="mt-2.5 space-y-2 text-sm leading-snug text-slate-700">
+                    {selectedService.suitableFor.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#0369A1]"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-xl border border-slate-200/80 bg-[#F8FBFF]/75 p-4">
+                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0B2545]">
+                    Kesiapan Unit
+                  </h2>
+                  <ul className="mt-2.5 space-y-2 text-sm leading-snug text-slate-700">
+                    {selectedService.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#0369A1]"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="flex items-center justify-end border-t border-slate-200/80 bg-slate-50/70 px-5 py-4 sm:px-7">
+              <a
+                href={buildWhatsappUrl(
+                  selectedIsEmergency
+                    ? `Halo Surya Ambulance, saya membutuhkan layanan ${selectedService.title} segera. Mohon bantuannya.`
+                    : `Halo Surya Ambulance, saya ingin memesan layanan ${selectedService.title}.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                autoFocus
+                className={
+                  selectedIsEmergency
+                    ? "inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#DC2626] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#B91C1C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626] sm:w-auto"
+                    : "inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0369A1] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#075985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1] sm:w-auto"
+                }
+              >
+                <MessageCircle
+                  className="h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>
+                  {selectedIsEmergency
+                    ? "Panggil Darurat via WhatsApp"
+                    : "Pesan via WhatsApp"}
+                </span>
+              </a>
+            </div>
+          </div>
+        )}
+      </dialog>
     </section>
   );
 }

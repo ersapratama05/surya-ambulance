@@ -19,6 +19,7 @@ export function Navbar() {
   const currentPath = normalizePathname(pathname);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
+  const headerRef = React.useRef<HTMLElement>(null);
 
   React.useEffect(() => {
     const updateOnScroll = () => {
@@ -29,6 +30,33 @@ export function Navbar() {
     window.addEventListener("scroll", updateOnScroll, { passive: true });
     return () => window.removeEventListener("scroll", updateOnScroll);
   }, []);
+
+  React.useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (
+        headerRef.current &&
+        e.target instanceof Node &&
+        !headerRef.current.contains(e.target)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -60,14 +88,23 @@ export function Navbar() {
   const solidHeader = scrolled || mobileMenuOpen;
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-40 w-full border-b transition-[background-color,border-color,box-shadow] duration-200",
-        solidHeader
-          ? "border-slate-200/80 bg-white shadow-[0_1px_10px_rgba(11,37,69,0.06)]"
-          : "border-transparent bg-transparent"
+    <>
+      {mobileMenuOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-30 bg-[#0B2545]/20 backdrop-blur-[1px] lg:hidden"
+        />
       )}
-    >
+      <header
+        ref={headerRef}
+        className={cn(
+          "fixed inset-x-0 top-0 z-40 w-full border-b transition-[background-color,border-color,box-shadow] duration-200",
+          solidHeader
+            ? "border-slate-200/80 bg-white shadow-[0_1px_10px_rgba(11,37,69,0.06)]"
+            : "border-transparent bg-transparent"
+        )}
+      >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:h-18 lg:px-8">
         <Link
           href="/"
@@ -194,6 +231,7 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+      </header>
+    </>
   );
 }

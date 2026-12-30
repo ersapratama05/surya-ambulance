@@ -369,22 +369,55 @@ export function DocumentationGallery() {
       className="scroll-mt-18 bg-white py-10 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <ScrollReveal variant="left" className="max-w-2xl space-y-1.5">
-            <h2 className="text-2xl font-extrabold tracking-tight text-[#0B2545] sm:text-3xl">
-              Dokumentasi Armada &amp; Kegiatan
-            </h2>
-            <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-              Geser atau pilih kategori untuk melihat dokumentasi nyata armada
-              dan pendampingan di lapangan. Ketuk foto untuk melihat detail.
-            </p>
+        <ScrollReveal variant="left" className="max-w-2xl space-y-1.5">
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#0B2545] sm:text-3xl">
+            Dokumentasi Armada &amp; Kegiatan
+          </h2>
+          <p className="text-pretty text-[13.5px] leading-relaxed text-slate-600 sm:text-base">
+            Geser atau pilih kategori untuk melihat dokumentasi lapangan. Ketuk
+            foto untuk memperbesar.
+          </p>
+        </ScrollReveal>
+
+        {/* Single unified toolbar row: segmented capsule filter (left) + prev/next controls (right) */}
+        <div className="mt-5 flex items-center justify-between gap-2.5 sm:gap-4">
+          <ScrollReveal
+            variant="pop"
+            delayMs={80}
+            className="min-w-0 flex-1 sm:flex-none"
+          >
+            <div
+              role="group"
+              aria-label="Filter kategori dokumentasi"
+              className="flex flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-sky-200/80 bg-[#F7FBFF] p-1 shadow-[inset_0_1px_2px_rgba(11,37,69,0.03)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:inline-flex"
+            >
+              {CATEGORIES.map((category) => {
+                const selected = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={(e) => handleCategoryChange(e, category)}
+                    className={cn(
+                      "inline-flex min-h-8 shrink-0 items-center whitespace-nowrap rounded-full px-3 py-1 text-xs transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1] sm:min-h-9 sm:px-4 sm:py-1.5 sm:text-sm",
+                      selected
+                        ? "bg-[#0B2545] font-bold text-white shadow-xs"
+                        : "font-medium text-slate-600 hover:text-[#0B2545]"
+                    )}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
           </ScrollReveal>
 
-          {/* Prev / Next controls placed before the track in DOM order */}
+          {/* Prev / Next controls placed inline on the same toolbar row */}
           <ScrollReveal
             variant="right"
-            delayMs={80}
-            className="flex items-center gap-2 self-start sm:self-auto"
+            delayMs={100}
+            className="flex shrink-0 items-center gap-1.5 sm:gap-2"
           >
             <button
               ref={prevBtnRef}
@@ -395,9 +428,9 @@ export function DocumentationGallery() {
                 scrollToSlide(current - 1);
               }}
               aria-label="Foto sebelumnya"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-[#0B2545] transition-colors hover:border-[#0369A1] hover:bg-sky-50 hover:text-[#0369A1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1] disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B2545] shadow-[0_1px_2px_rgba(11,37,69,0.04)] transition-colors hover:border-[#0369A1] hover:bg-sky-50 hover:text-[#0369A1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1] disabled:border-slate-200/70 disabled:text-slate-300 disabled:shadow-none disabled:hover:bg-white sm:h-10 sm:w-10"
             >
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              <ChevronLeft className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
             </button>
             <button
               ref={nextBtnRef}
@@ -408,41 +441,12 @@ export function DocumentationGallery() {
                 scrollToSlide(current + 1);
               }}
               aria-label="Foto berikutnya"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-[#0B2545] transition-colors hover:border-[#0369A1] hover:bg-sky-50 hover:text-[#0369A1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1] disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B2545] shadow-[0_1px_2px_rgba(11,37,69,0.04)] transition-colors hover:border-[#0369A1] hover:bg-sky-50 hover:text-[#0369A1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1] disabled:border-slate-200/70 disabled:text-slate-300 disabled:shadow-none disabled:hover:bg-white sm:h-10 sm:w-10"
             >
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              <ChevronRight className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
             </button>
           </ScrollReveal>
         </div>
-
-        {/* Clean Category Filter Tabs (spring pop-in entrance) */}
-        <ScrollReveal variant="pop" delayMs={110}>
-          <div
-            role="group"
-            aria-label="Filter kategori dokumentasi"
-            className="mt-4 flex flex-wrap items-center gap-2"
-          >
-            {CATEGORIES.map((category) => {
-              const selected = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={(e) => handleCategoryChange(e, category)}
-                  className={cn(
-                    "inline-flex min-h-10 items-center rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1]",
-                    selected
-                      ? "border-[#0B2545] bg-[#0B2545] text-white"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-[#0369A1] hover:text-[#0369A1]"
-                  )}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
-        </ScrollReveal>
 
         {/* Swipeable horizontal scroll-snap track (4 compact cards with 3D tilt-zoom entrance) */}
         <div
@@ -555,7 +559,7 @@ export function DocumentationGallery() {
           }
           pressedOutsideRef.current = false;
         }}
-        className="m-auto max-h-[90dvh] max-w-[84vw] overflow-visible border-0 bg-transparent p-0 shadow-none"
+        className="m-auto max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] overflow-visible border-0 bg-transparent p-0 shadow-none sm:max-h-[calc(100dvh-3rem)] sm:max-w-[calc(100vw-9rem)]"
       >
         {selectedPhoto && selectedIndex !== null && (
           <>
@@ -564,7 +568,7 @@ export function DocumentationGallery() {
               alt={selectedPhoto.alt}
               width={1600}
               height={1200}
-              className="block max-h-[86dvh] w-auto max-w-[82vw] rounded-2xl object-contain shadow-2xl"
+              className="block max-h-[calc(100dvh-7rem)] w-auto max-w-[calc(100vw-2rem)] rounded-2xl object-contain shadow-2xl sm:max-h-[84dvh] sm:max-w-[calc(100vw-9rem)]"
             />
 
             <button
@@ -572,7 +576,7 @@ export function DocumentationGallery() {
               autoFocus
               onClick={closeLightbox}
               aria-label="Tutup pratinjau foto"
-              className="fixed right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#0B2545]/85 text-white shadow-lg backdrop-blur-xs transition-colors hover:bg-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-6 sm:top-6"
+              className="fixed right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#0B2545]/85 text-white shadow-lg backdrop-blur-xs transition-colors hover:bg-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-6 sm:top-6 sm:h-11 sm:w-11"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -588,7 +592,7 @@ export function DocumentationGallery() {
                     )
                   }
                   aria-label="Foto sebelumnya"
-                  className="fixed left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#0B2545]/80 text-white shadow-lg backdrop-blur-xs transition-colors hover:bg-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-25 sm:left-6"
+                  className="fixed left-4 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#0B2545]/80 text-white shadow-lg backdrop-blur-xs transition-colors hover:bg-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-25 sm:left-6 sm:h-11 sm:w-11"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -601,7 +605,7 @@ export function DocumentationGallery() {
                     )
                   }
                   aria-label="Foto berikutnya"
-                  className="fixed right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#0B2545]/80 text-white shadow-lg backdrop-blur-xs transition-colors hover:bg-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-25 sm:right-6"
+                  className="fixed right-4 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#0B2545]/80 text-white shadow-lg backdrop-blur-xs transition-colors hover:bg-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-25 sm:right-6 sm:h-11 sm:w-11"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
