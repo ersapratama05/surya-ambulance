@@ -58,6 +58,7 @@ export const siteConfig = {
 
   contact: {
     phoneDisplay: "0882-3356-6104",
+    telHref: "tel:+6288233566104",
     phoneHref: buildWhatsappUrl(
       "Halo Surya Ambulance, saya membutuhkan informasi layanan ambulans."
     ),
@@ -69,10 +70,12 @@ export const siteConfig = {
     whatsappDisplay: "+62 882-3356-6104",
     email: "bharatsurya35@gmail.com",
     address:
-      "Jl. Rengas Raya 195, Padangsari, Kec. Banyumanik, Semarang, Jawa Tengah",
+      "Jl. Rengas Raya 195 RT 5 RW 5, Depan Bunderan, Kel. Padangsari, Kec. Banyumanik, Semarang, Jawa Tengah",
     operationalHours: "Siaga 24 Jam / 7 Hari (Seluruh Indonesia)",
     googleMapsEmbedUrl:
-      "https://maps.google.com/maps?q=Jl.+Rengas+Raya+195+Padangsari+Banyumanik+Semarang+Jawa+Tengah&t=&z=16&ie=UTF8&iwloc=&output=embed",
+      "https://maps.google.com/maps?q=Jl.+Rengas+Raya+195,+Padangsari,+Banyumanik,+Semarang,+Jawa+Tengah&hl=id&z=16&output=embed",
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Jl.+Rengas+Raya+195+Padangsari+Banyumanik+Semarang+Jawa+Tengah",
   },
 
   navLinks: [
