@@ -37,6 +37,13 @@ const documentationPhotos: DocumentationPhoto[] = [
     objectPosition: "object-[50%_55%]",
   },
   {
+    src: "/images/ambulance-road-siaga.webp",
+    alt: "Armada Surya 02 Siaga berpelat G 1523 DE bersiaga di jalan raya dengan kondisi prima dan bersih.",
+    caption: "Armada Surya 02 Siaga",
+    category: "Armada & Kabin",
+    objectPosition: "object-center",
+  },
+  {
     src: "/images/unit1.jpeg",
     alt: "Interior kabin Surya Ambulance dilengkapi tandu oranye, tas medis, tabung oksigen, kotak P3K, dan APAR.",
     caption: "Kabin & Perlengkapan Medis",
