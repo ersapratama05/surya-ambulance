@@ -140,22 +140,45 @@ function HeroHighlightIcon({
 }
 
 export function HeroSection() {
+  const heroSectionRef = React.useRef<HTMLElement>(null);
   const heroCopyRef = React.useRef<HTMLDivElement>(null);
   const hasLeftRef = React.useRef(false);
   const [animateActive, setAnimateActive] = React.useState(true);
 
   React.useEffect(() => {
-    const el = heroCopyRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
+    const sectionEl = heroSectionRef.current;
+    const copyEl = heroCopyRef.current;
+    if (!sectionEl || !copyEl || typeof IntersectionObserver === "undefined") {
+      return;
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const observer = new IntersectionObserver(
+    // Only reset to hidden AFTER the entire hero section has completely left the viewport
+    const sectionObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) {
             hasLeftRef.current = true;
             setAnimateActive(false);
-          } else if (hasLeftRef.current) {
+          } else if (hasLeftRef.current && window.innerWidth < 1024) {
+            // On mobile, hero elements are stacked vertically so replay as soon as hero re-enters
+            hasLeftRef.current = false;
+            setAnimateActive(true);
+          }
+        }
+      },
+      { threshold: 0 }
+    );
+
+    // On desktop, wait until the hero heading block is comfortably back in view before replaying
+    const copyObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (
+            entry.isIntersecting &&
+            hasLeftRef.current &&
+            window.innerWidth >= 1024
+          ) {
             hasLeftRef.current = false;
             setAnimateActive(true);
           }
@@ -164,8 +187,12 @@ export function HeroSection() {
       { threshold: 0.35 }
     );
 
-    observer.observe(el);
-    return () => observer.disconnect();
+    sectionObserver.observe(sectionEl);
+    copyObserver.observe(copyEl);
+    return () => {
+      sectionObserver.disconnect();
+      copyObserver.disconnect();
+    };
   }, []);
 
   React.useEffect(() => {
@@ -233,6 +260,7 @@ export function HeroSection() {
 
   return (
     <section
+      ref={heroSectionRef}
       className={`relative flex min-h-[100dvh] flex-col justify-between overflow-hidden bg-white pt-18 pb-4 sm:pt-20 sm:pb-5 lg:pt-20 lg:pb-5 ${
         animateActive ? "hero-animate" : "hero-staged"
       }`}

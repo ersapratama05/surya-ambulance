@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import {
   Siren,
+  TriangleAlert,
   HeartPulse,
   Truck,
   ArrowRightLeft,
@@ -27,6 +28,7 @@ const iconMap: Record<
   React.ComponentType<{ className?: string; strokeWidth?: number }>
 > = {
   Siren,
+  TriangleAlert,
   HeartPulse,
   Truck,
   ArrowRightLeft,
@@ -293,7 +295,7 @@ export function ServicesOverview({ mode = "preview" }: ServicesOverviewProps) {
               <a
                 href={buildWhatsappUrl(
                   selectedIsEmergency
-                    ? "Halo Surya Ambulance, saya membutuhkan layanan Ambulance Emergency segera. Mohon bantuannya."
+                    ? `Halo Surya Ambulance, saya membutuhkan layanan ${selectedService.title} segera. Mohon bantuannya.`
                     : `Halo Surya Ambulance, saya ingin memesan layanan ${selectedService.title}.`
                 )}
                 target="_blank"

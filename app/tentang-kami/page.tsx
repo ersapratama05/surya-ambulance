@@ -97,67 +97,67 @@ export default function TentangKamiPage() {
           </div>
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="hero-animate grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left: Heading, Profile Copy, and Key Highlights */}
-            <div className="pb-6 pt-2 lg:col-span-6 lg:self-center lg:py-12">
-              <div className="space-y-3.5">
-                <h1 className="hero-anim-title text-[clamp(1.85rem,1.25rem+1.8vw,2.75rem)] font-extrabold leading-[1.15] tracking-tight text-[#0B2545]">
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="hero-animate grid grid-cols-1 items-end gap-5 lg:grid-cols-12 lg:gap-10">
+            {/* Left: Heading, Profile Copy, and Desktop Highlights */}
+            <div className="pt-1 pb-2 lg:col-span-6 lg:self-center lg:py-12">
+              <div className="space-y-3">
+                <h1 className="hero-anim-title text-[24px] font-extrabold leading-[1.18] tracking-tight text-[#0B2545] sm:text-3xl lg:text-[2.6rem] lg:leading-[1.15]">
                   Tentang{" "}
                   <span className="text-[#0369A1]">Surya Ambulance</span>
                 </h1>
-                <p className="hero-anim-desc text-sm leading-relaxed text-slate-600 sm:text-base">
-                  Surya Ambulance Medical Service &amp; Transport adalah
-                  penyedia layanan transportasi medis yang berbasis di
-                  Banyumanik, Semarang. Kami hadir untuk membantu pasien dan
-                  keluarga mendapatkan akses mobil ambulans yang cepat, layak,
-                  dan mudah dihubungi kapan saja.
+                <p className="hero-anim-desc text-justify text-[13.5px] leading-[1.7] text-slate-600 sm:text-base sm:leading-relaxed">
+                  Surya Ambulance Medical Service &amp; Transport berbasis di
+                  Banyumanik, Semarang. Kami hadir menyediakan layanan
+                  transportasi medis yang cepat, layak, dan siap dihubungi kapan
+                  saja.
                 </p>
-                <p className="hero-anim-desc text-sm leading-relaxed text-slate-600 sm:text-base">
-                  Mulai dari penjemputan darurat dalam kota, kontrol rutin rumah
-                  sakit, rujukan lintas provinsi, hingga pengiriman jenazah
-                  antar pulau, setiap perjalanan disiapkan dengan pengecekan
-                  kabin dan komunikasi rute yang jelas dari awal.
+                <p className="hero-anim-desc text-justify text-[13.5px] leading-[1.7] text-slate-600 sm:text-base sm:leading-relaxed">
+                  Mulai dari penjemputan darurat, kontrol rumah sakit, rujukan
+                  antar provinsi, hingga pengiriman jenazah antar pulau, setiap
+                  perjalanan disiapkan dengan pengecekan kabin serta komunikasi
+                  rute yang jelas sejak awal.
                 </p>
               </div>
 
-              <div className="hero-anim-bar mt-7 grid grid-cols-3 divide-x divide-slate-200/90 border-t border-slate-200/80 pt-5 text-center sm:text-left">
-                <div className="flex flex-col items-center gap-1.5 pr-2 sm:flex-row sm:items-center sm:gap-2.5 sm:pr-4">
+              {/* Desktop highlights under copy */}
+              <div className="hero-anim-bar mt-7 hidden grid-cols-3 divide-x divide-slate-200/90 border-t border-slate-200/80 pt-5 lg:grid">
+                <div className="flex items-center gap-2.5 pr-4">
                   <Clock
                     className="h-5 w-5 shrink-0 text-[#0369A1]"
                     strokeWidth={1.9}
                     aria-hidden="true"
                   />
-                  <span className="text-xs font-bold text-[#0B2545] sm:text-sm">
+                  <span className="text-sm font-bold text-[#0B2545]">
                     Siaga 24 Jam
                   </span>
                 </div>
-                <div className="flex flex-col items-center gap-1.5 px-2 sm:flex-row sm:items-center sm:gap-2.5 sm:px-4">
+                <div className="flex items-center gap-2.5 px-4">
                   <ShieldCheck
                     className="h-5 w-5 shrink-0 text-[#0369A1]"
                     strokeWidth={1.9}
                     aria-hidden="true"
                   />
-                  <span className="text-xs font-bold text-[#0B2545] sm:text-sm">
+                  <span className="text-sm font-bold text-[#0B2545]">
                     Kabin Medis
                   </span>
                 </div>
-                <div className="flex flex-col items-center gap-1.5 pl-2 sm:flex-row sm:items-center sm:gap-2.5 sm:pl-4">
+                <div className="flex items-center gap-2.5 pl-4">
                   <MapPinned
                     className="h-5 w-5 shrink-0 text-[#0369A1]"
                     strokeWidth={1.9}
                     aria-hidden="true"
                   />
-                  <span className="text-xs font-bold text-[#0B2545] sm:text-sm">
+                  <span className="text-sm font-bold text-[#0B2545]">
                     Seluruh Indonesia
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Right: Cutout transparan petugas & ambulans menempel rapi di tepi bawah */}
+            {/* Right: Cutout transparan petugas & ambulans */}
             <div className="hero-anim-car lg:col-span-6 lg:self-end">
-              <div className="relative ml-auto w-full max-w-[560px]">
+              <div className="relative mx-auto w-full max-w-[560px] lg:mr-0 lg:ml-auto">
                 <Image
                   src="/images/petugas-surya-cutout.webp"
                   alt="Petugas Surya Ambulance berseragam resmi menyiapkan tandu di bagian belakang unit ambulans"
@@ -168,6 +168,40 @@ export default function TentangKamiPage() {
                   sizes="(min-width: 1024px) 46vw, 100vw"
                   className="block h-auto w-full object-contain object-bottom drop-shadow-[0_12px_24px_rgba(11,37,69,0.12)]"
                 />
+              </div>
+
+              {/* Mobile highlights anchored neatly right below the cutout photo */}
+              <div className="hero-anim-bar mb-6 grid grid-cols-3 divide-x divide-slate-200/80 rounded-2xl border border-sky-100/90 bg-white/95 py-3.5 text-center shadow-[0_4px_16px_rgba(11,37,69,0.05)] lg:hidden">
+                <div className="flex flex-col items-center gap-1.5 px-2">
+                  <Clock
+                    className="h-4.5 w-4.5 shrink-0 text-[#0369A1]"
+                    strokeWidth={1.9}
+                    aria-hidden="true"
+                  />
+                  <span className="text-[11.5px] font-bold leading-tight text-[#0B2545]">
+                    Siaga 24 Jam
+                  </span>
+                </div>
+                <div className="flex flex-col items-center gap-1.5 px-2">
+                  <ShieldCheck
+                    className="h-4.5 w-4.5 shrink-0 text-[#0369A1]"
+                    strokeWidth={1.9}
+                    aria-hidden="true"
+                  />
+                  <span className="text-[11.5px] font-bold leading-tight text-[#0B2545]">
+                    Kabin Medis
+                  </span>
+                </div>
+                <div className="flex flex-col items-center gap-1.5 px-2">
+                  <MapPinned
+                    className="h-4.5 w-4.5 shrink-0 text-[#0369A1]"
+                    strokeWidth={1.9}
+                    aria-hidden="true"
+                  />
+                  <span className="text-[11.5px] font-bold leading-tight text-[#0B2545]">
+                    Seluruh Indonesia
+                  </span>
+                </div>
               </div>
             </div>
           </div>

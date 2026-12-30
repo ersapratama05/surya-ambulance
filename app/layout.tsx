@@ -60,7 +60,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${plusJakarta.variable} antialiased`}>
+    <html
+      lang="id"
+      data-scroll-behavior="smooth"
+      className={`${plusJakarta.variable} antialiased`}
+    >
       <body className="flex min-h-dvh flex-col bg-white font-sans text-slate-900">
         <SmoothScroll />
         <Navbar />

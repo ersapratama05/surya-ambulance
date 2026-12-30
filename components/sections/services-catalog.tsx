@@ -3,6 +3,7 @@
 import * as React from "react";
 import {
   Siren,
+  TriangleAlert,
   HeartPulse,
   Truck,
   ArrowRightLeft,
@@ -15,6 +16,7 @@ import {
   Check,
   ChevronDown,
   MessageCircle,
+  ArrowRight,
 } from "lucide-react";
 import { siteConfig, buildWhatsappUrl, type ServiceItem } from "@/config/site";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
@@ -34,6 +36,7 @@ const iconMap: Record<
   React.ComponentType<{ className?: string; strokeWidth?: number }>
 > = {
   Siren,
+  TriangleAlert,
   HeartPulse,
   Truck,
   ArrowRightLeft,
@@ -62,23 +65,24 @@ export function ServicesCatalog() {
   }, [activeFilter]);
 
   return (
-    <section className="bg-gradient-to-b from-[#F4F9FF]/75 via-white to-white pt-21 pb-10 sm:pt-25 sm:pb-14">
+    <section className="border-b border-sky-100/90 bg-[#F7FBFF] pt-22 pb-12 sm:pt-26 sm:pb-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Compact header + single-row filter tabs on mobile & desktop */}
-        <div className="hero-animate flex flex-col justify-between gap-3.5 lg:flex-row lg:items-end lg:gap-4">
-          <div className="max-w-xl space-y-1">
-            <h1 className="hero-anim-title text-[22px] font-extrabold leading-tight tracking-tight text-[#0B2545] sm:text-3xl">
-              Layanan Transportasi Medis
+        {/* Refined header + high-contrast unified segmented capsule filter */}
+        <div className="hero-animate flex flex-col justify-between gap-4 lg:flex-row lg:items-end lg:gap-8">
+          <div className="max-w-xl space-y-1.5">
+            <h1 className="hero-anim-title text-[clamp(1.5rem,1.2rem+1.4vw,2.25rem)] font-extrabold leading-[1.15] tracking-tight text-[#0B2545]">
+              Layanan{" "}
+              <span className="text-[#0369A1]">Transportasi Medis</span>
             </h1>
-            <p className="hero-anim-desc text-[13px] leading-relaxed text-slate-600 sm:text-base">
-              Pilih layanan sesuai kebutuhan untuk pesan langsung via WhatsApp.
+            <p className="hero-anim-desc text-pretty text-[13px] leading-relaxed text-slate-600 sm:text-base">
+              Pilih layanan untuk pesan langsung via WhatsApp.
             </p>
           </div>
 
           <div
             role="group"
             aria-label="Filter kategori layanan"
-            className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:gap-2 sm:overflow-visible sm:pb-0"
+            className="inline-flex w-full items-center justify-between rounded-full border border-sky-200/80 bg-white p-1 shadow-[0_2px_8px_rgba(11,37,69,0.05)] sm:w-auto sm:justify-start sm:gap-1"
           >
             {FILTERS.map((filter) => {
               const selected = activeFilter === filter.value;
@@ -92,10 +96,10 @@ export function ServicesCatalog() {
                     setActiveFilter(filter.value);
                   }}
                   className={cn(
-                    "inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1] sm:min-h-10 sm:px-4 sm:py-1.5 sm:text-sm",
+                    "inline-flex min-h-9 flex-1 items-center justify-center whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1] sm:min-h-9 sm:flex-none sm:px-4 sm:text-sm",
                     selected
-                      ? "border-[#0B2545] bg-[#0B2545] text-white"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-[#0369A1] hover:text-[#0369A1]"
+                      ? "bg-[#0B2545] font-bold text-white shadow-xs"
+                      : "font-medium text-slate-600 hover:text-[#0B2545]"
                   )}
                 >
                   {filter.label}
@@ -105,8 +109,8 @@ export function ServicesCatalog() {
           </div>
         </div>
 
-        {/* Service Cards: clean 1-col on mobile (no bullet clutter), 2-col tablet, 3-col desktop */}
-        <div className="mt-5 grid grid-cols-1 gap-3.5 sm:mt-6 sm:gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        {/* Service Cards: crisp white cards lifted over #F7FBFF with subtle emergency accent */}
+        <div className="mt-6 grid grid-cols-1 gap-3.5 sm:mt-7 sm:gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {filteredServices.map((service, index) => {
             const Icon = iconMap[service.iconName];
             const isEmergency = service.category === "Darurat";
@@ -122,10 +126,10 @@ export function ServicesCatalog() {
               >
                 <article
                   className={cn(
-                    "flex h-full flex-col justify-between rounded-2xl border bg-white p-4 shadow-[0_1px_3px_rgba(11,37,69,0.04)] transition-[border-color,box-shadow] duration-200 hover:shadow-md sm:p-5",
+                    "flex h-full flex-col justify-between rounded-2xl border bg-white p-4 shadow-[0_2px_10px_rgba(11,37,69,0.04)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(11,37,69,0.08)] sm:p-5",
                     isEmergency
-                      ? "border-red-200 bg-red-50/20 hover:border-[#DC2626]/70"
-                      : "border-slate-200/90 hover:border-[#0369A1]/70"
+                      ? "border-red-200/90 border-t-2 border-t-[#DC2626] hover:border-[#DC2626]/70"
+                      : "border-sky-100/90 hover:border-[#0369A1]/50"
                   )}
                 >
                   <div>
@@ -212,32 +216,49 @@ export function ServicesCatalog() {
                     </ul>
                   </div>
 
-                  <div className="mt-3.5 sm:mt-4 sm:pt-1">
-                    <a
-                      href={buildWhatsappUrl(
-                        isEmergency
-                          ? "Halo Surya Ambulance, saya membutuhkan layanan Ambulance Emergency segera. Mohon bantuannya."
-                          : `Halo Surya Ambulance, saya ingin memesan layanan ${service.title}.`
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={cn(
-                        "inline-flex min-h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-sm",
-                        isEmergency
-                          ? "bg-[#DC2626] text-white hover:bg-[#B91C1C] focus-visible:outline-[#DC2626]"
-                          : "border border-sky-200 bg-[#F8FBFF] text-[#0369A1] hover:border-[#0369A1] hover:bg-[#0369A1] hover:text-white focus-visible:outline-[#0369A1]"
-                      )}
-                    >
-                      <MessageCircle
-                        className="h-4 w-4 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>
-                        {isEmergency
-                          ? "Panggil Darurat WA"
-                          : "Pesan via WhatsApp"}
-                      </span>
-                    </a>
+                  <div
+                    className={cn(
+                      "mt-4",
+                      !isEmergency && "border-t border-slate-100 pt-3"
+                    )}
+                  >
+                    {isEmergency ? (
+                      <a
+                        href={buildWhatsappUrl(
+                          `Halo Surya Ambulance, saya membutuhkan layanan ${service.title} segera. Mohon bantuannya.`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#DC2626] px-4 py-2 text-[13px] font-bold text-white transition-colors hover:bg-[#B91C1C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626] sm:text-sm"
+                      >
+                        <MessageCircle
+                          className="h-4 w-4 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>Panggil Darurat WA</span>
+                      </a>
+                    ) : (
+                      <a
+                        href={buildWhatsappUrl(
+                          `Halo Surya Ambulance, saya ingin memesan layanan ${service.title}.`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex min-h-9 w-full items-center justify-between rounded-lg py-1 text-[13px] font-bold text-[#0369A1] transition-colors hover:text-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1] sm:text-sm"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <MessageCircle
+                            className="h-4 w-4 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>Pesan via WhatsApp</span>
+                        </span>
+                        <ArrowRight
+                          className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    )}
                   </div>
                 </article>
               </ScrollReveal>

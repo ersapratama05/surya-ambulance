@@ -10,6 +10,7 @@ export interface ServiceItem {
   highlights: string[];
   iconName:
     | "Siren"
+    | "TriangleAlert"
     | "HeartPulse"
     | "Truck"
     | "ArrowRightLeft"
@@ -71,7 +72,7 @@ export const siteConfig = {
     email: "bharatsurya35@gmail.com",
     address:
       "Jl. Rengas Raya 195 RT 5 RW 5, Depan Bunderan, Kel. Padangsari, Kec. Banyumanik, Semarang, Jawa Tengah",
-    operationalHours: "Siaga 24 Jam / 7 Hari (Seluruh Indonesia)",
+    operationalHours: "Siaga 24 Jam / 7 Hari",
     googleMapsEmbedUrl:
       "https://maps.google.com/maps?q=Jl.+Rengas+Raya+195,+Padangsari,+Banyumanik,+Semarang,+Jawa+Tengah&hl=id&z=16&output=embed",
     googleMapsUrl:
@@ -142,6 +143,28 @@ export const siteConfig = {
       iconName: "Siren",
       image: "/images/ambulance-hero.jpg",
       imageAlt: "Unit Surya Ambulance siaga layanan darurat",
+    },
+    {
+      id: "evakuasi-kecelakaan-lalu-lintas",
+      slug: "evakuasi-kecelakaan-lalu-lintas",
+      title: "Kecelakaan Lalu Lintas",
+      shortTitle: "Kecelakaan Lalin",
+      category: "Darurat",
+      summary:
+        "Evakuasi cepat korban kecelakaan jalan raya menuju IGD terdekat.",
+      description:
+        "Layanan evakuasi darurat di lokasi kecelakaan lalu lintas dengan penanganan awal yang hati-hati menuju IGD rumah sakit terdekat.",
+      suitableFor: [
+        "Evakuasi korban kecelakaan kendaraan di jalan raya atau tol",
+        "Penjemputan darurat yang butuh mobilisasi tandu secara hati-hati",
+      ],
+      highlights: [
+        "Respon cepat langsung menuju titik lokasi kejadian",
+        "Tandu evakuasi, P3K darurat, dan tabung oksigen siap pakai",
+      ],
+      iconName: "TriangleAlert",
+      image: "/images/ambulance-hero.jpg",
+      imageAlt: "Unit Surya Ambulance siaga evakuasi kecelakaan lalu lintas",
     },
     {
       id: "ambulance-non-emergency",
