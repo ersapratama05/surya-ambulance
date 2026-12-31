@@ -312,7 +312,7 @@ export function HeroSection() {
             className="flex flex-col items-center space-y-3.5 text-center sm:space-y-4 lg:col-span-6 lg:items-start lg:text-left"
           >
             <h1 className="hero-anim-title text-[clamp(1.75rem,1.2rem+2vw,3rem)] font-extrabold leading-[1.13] tracking-tight text-[#0B2545]">
-              Layanan Ambulans
+              Layanan Ambulans 24 Jam
               <br />
               <span className="text-[#DC2626]">Profesional</span> &amp; Terpercaya
             </h1>

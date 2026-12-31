@@ -28,13 +28,26 @@ const CATEGORIES: GalleryCategory[] = [
 ];
 
 const documentationPhotos: DocumentationPhoto[] = [
-  // 1. Armada & Kabin
   {
     src: "/images/armada.jpeg",
     alt: "Dua unit armada Surya Ambulance bersiaga berdampingan siap beroperasi melayani penjemputan.",
     caption: "Armada Surya Ambulance",
     category: "Armada & Kabin",
     objectPosition: "object-[50%_55%]",
+  },
+  {
+    src: "/images/jemput-pasien1.jpeg",
+    alt: "Petugas Surya Ambulance bersama pendamping memasukkan tandu pasien dengan aman ke dalam kabin.",
+    caption: "Penjemputan & Pendampingan Pasien",
+    category: "Evakuasi Pasien",
+    objectPosition: "object-center",
+  },
+  {
+    src: "/images/medic.jpeg",
+    alt: "Tenda posko MEDIC dan tim siaga Surya Ambulance di lokasi kegiatan lapangan.",
+    caption: "Posko Medis Event Lapangan",
+    category: "Event & Kedukaan",
+    objectPosition: "object-[50%_52%]",
   },
   {
     src: "/images/ambulance-road-siaga.webp",
@@ -44,6 +57,27 @@ const documentationPhotos: DocumentationPhoto[] = [
     objectPosition: "object-center",
   },
   {
+    src: "/images/jemput-pasien2.jpeg",
+    alt: "Evakuasi pasien menggunakan tandu bersama petugas dan keluarga langsung dari kediaman.",
+    caption: "Evakuasi Pasien dari Rumah",
+    category: "Evakuasi Pasien",
+    objectPosition: "object-[50%_38%]",
+  },
+  {
+    src: "/images/unit1.jpeg",
+    alt: "Interior kabin Surya Ambulance dilengkapi tandu oranye, tas medis, tabung oksigen, kotak P3K, dan APAR.",
+    caption: "Kabin & Perlengkapan Medis",
+    category: "Armada & Kabin",
+    objectPosition: "object-center",
+  },
+  {
+    src: "/images/event1.jpeg",
+    alt: "Tandu evakuasi dan tim medis Surya Ambulance bersiaga di lokasi kejuaraan olahraga.",
+    caption: "Standby Kejuaraan Olahraga",
+    category: "Event & Kedukaan",
+    objectPosition: "object-[50%_68%]",
+  },
+  {
     src: "/images/unit-surya-front-blue.webp",
     alt: "Unit Surya Ambulance berpelat G 1523 DE dengan lampu rotator biru menyala saat bertugas di jalan raya.",
     caption: "Unit Siaga Rotator Biru",
@@ -51,9 +85,37 @@ const documentationPhotos: DocumentationPhoto[] = [
     objectPosition: "object-center",
   },
   {
+    src: "/images/pasien2.jpeg",
+    alt: "Penanganan dan stabilisasi pasien cedera kaki di atas tandu dalam kabin ambulans.",
+    caption: "Penanganan Pasien di Kabin",
+    category: "Evakuasi Pasien",
+    objectPosition: "object-[50%_48%]",
+  },
+  {
+    src: "/images/jenazah-clean.webp",
+    alt: "Layanan pengantaran jenazah dengan kabin bersih, tenang, dan tertata santun.",
+    caption: "Layanan Mobil Jenazah",
+    category: "Event & Kedukaan",
+    objectPosition: "object-center",
+  },
+  {
     src: "/images/unit-surya-rolling-red.webp",
     alt: "Unit Surya Ambulance melaju dengan lampu rotator darurat merah menyala penuh.",
     caption: "Unit Siaga Rotator Merah",
+    category: "Armada & Kabin",
+    objectPosition: "object-center",
+  },
+  {
+    src: "/images/medical-event-support.jpg",
+    alt: "Tim medis Surya Ambulance memberikan pertolongan awal di tenda medis acara.",
+    caption: "Pertolongan Pertama Acara",
+    category: "Event & Kedukaan",
+    objectPosition: "object-[50%_35%]",
+  },
+  {
+    src: "/images/ambulance-hospital.jpg",
+    alt: "Unit Surya Ambulance bersiaga di area lobi penjemputan rumah sakit untuk rujukan pasien.",
+    caption: "Penjemputan Rumah Sakit",
     category: "Armada & Kabin",
     objectPosition: "object-center",
   },
@@ -86,78 +148,11 @@ const documentationPhotos: DocumentationPhoto[] = [
     objectPosition: "object-center",
   },
   {
-    src: "/images/unit1.jpeg",
-    alt: "Interior kabin Surya Ambulance dilengkapi tandu oranye, tas medis, tabung oksigen, kotak P3K, dan APAR.",
-    caption: "Kabin & Perlengkapan Medis",
-    category: "Armada & Kabin",
-    objectPosition: "object-center",
-  },
-  {
-    src: "/images/ambulance-hospital.jpg",
-    alt: "Unit Surya Ambulance bersiaga di area lobi penjemputan rumah sakit untuk rujukan pasien.",
-    caption: "Penjemputan Rumah Sakit",
-    category: "Armada & Kabin",
-    objectPosition: "object-center",
-  },
-  {
     src: "/images/ambulance-side.jpg",
     alt: "Tampak samping unit Surya Ambulance dengan identitas layanan darurat 24 jam.",
     caption: "Unit Tampak Samping",
     category: "Armada & Kabin",
     objectPosition: "object-[50%_60%]",
-  },
-
-  // 2. Evakuasi Pasien
-  {
-    src: "/images/jemput-pasien1.jpeg",
-    alt: "Petugas Surya Ambulance bersama pendamping memasukkan tandu pasien dengan aman ke dalam kabin.",
-    caption: "Penjemputan & Pendampingan Pasien",
-    category: "Evakuasi Pasien",
-    objectPosition: "object-center",
-  },
-  {
-    src: "/images/jemput-pasien2.jpeg",
-    alt: "Evakuasi pasien menggunakan tandu bersama petugas dan keluarga langsung dari kediaman.",
-    caption: "Evakuasi Pasien dari Rumah",
-    category: "Evakuasi Pasien",
-    objectPosition: "object-[50%_38%]",
-  },
-  {
-    src: "/images/pasien2.jpeg",
-    alt: "Penanganan dan stabilisasi pasien cedera kaki di atas tandu dalam kabin ambulans.",
-    caption: "Penanganan Pasien di Kabin",
-    category: "Evakuasi Pasien",
-    objectPosition: "object-[50%_48%]",
-  },
-
-  // 3. Event & Kedukaan
-  {
-    src: "/images/medic.jpeg",
-    alt: "Tenda posko MEDIC dan tim siaga Surya Ambulance di lokasi kegiatan lapangan.",
-    caption: "Posko Medis Event Lapangan",
-    category: "Event & Kedukaan",
-    objectPosition: "object-[50%_52%]",
-  },
-  {
-    src: "/images/event1.jpeg",
-    alt: "Tandu evakuasi dan tim medis Surya Ambulance bersiaga di lokasi kejuaraan olahraga.",
-    caption: "Standby Kejuaraan Olahraga",
-    category: "Event & Kedukaan",
-    objectPosition: "object-[50%_68%]",
-  },
-  {
-    src: "/images/medical-event-support.jpg",
-    alt: "Tim medis Surya Ambulance memberikan pertolongan awal di tenda medis acara.",
-    caption: "Pertolongan Pertama Acara",
-    category: "Event & Kedukaan",
-    objectPosition: "object-[50%_35%]",
-  },
-  {
-    src: "/images/jenazah-clean.webp",
-    alt: "Layanan pengantaran jenazah dengan kabin bersih, tenang, dan tertata santun.",
-    caption: "Layanan Mobil Jenazah",
-    category: "Event & Kedukaan",
-    objectPosition: "object-center",
   },
 ];
 
