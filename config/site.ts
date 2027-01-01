@@ -53,8 +53,10 @@ export const siteConfig = {
   fullName: "Surya Ambulance Medical Service & Transport",
   tagline: "Layanan Ambulans 24 Jam Seluruh Indonesia",
   description:
-    "Surya Ambulance melayani kebutuhan ambulans darurat, antar jemput pasien, rujukan antar kota, acara medis, hingga pengantaran jenazah ke seluruh Indonesia.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://surya-ambulance.netlify.app",
+    "Surya Ambulance berbasis di Semarang, siaga 24 jam melayani ambulans darurat, kecelakaan lalu lintas, antar jemput pasien, rujukan antar kota, hingga jenazah seluruh Indonesia.",
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://surya-ambulance.netlify.app"
+  ).replace(/\/+$/, ""),
   reviewsEndpoint: process.env.NEXT_PUBLIC_REVIEWS_ENDPOINT || "",
 
   contact: {

@@ -13,12 +13,22 @@ import {
   Heart,
   ArrowRight,
 } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export const metadata: Metadata = {
   title: "Tentang Kami",
   description:
-    "Mengenal Surya Ambulance Medical Service & Transport: profil operasional berbasis di Semarang, standar armada medis, nilai pelayanan, dan layanan 24 jam seluruh Indonesia.",
+    "Mengenal Surya Ambulance Medical Service & Transport: profil operasional berbasis di Banyumanik, Semarang, standar armada medis, nilai pelayanan, dan layanan 24 jam seluruh Indonesia.",
+  alternates: {
+    canonical: "/tentang-kami/",
+  },
+  openGraph: {
+    title: "Tentang Kami | Surya Ambulance",
+    description:
+      "Profil Surya Ambulance berbasis di Semarang: armada standar medis, tim berpengalaman, dan layanan transportasi medis 24 jam seluruh Indonesia.",
+    url: "/tentang-kami/",
+  },
 };
 
 const coreValues = [
@@ -76,8 +86,31 @@ const operationalStandards = [
 ];
 
 export default function TentangKamiPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Beranda",
+        item: `${siteConfig.url}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Tentang Kami",
+        item: `${siteConfig.url}/tentang-kami/`,
+      },
+    ],
+  };
+
   return (
     <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* 1. Lanjutan dari Tentang Surya Ambulance — full 1 layar di desktop, konten terpusat vertikal & cutout menempel rapi di tepi bawah */}
       <section className="relative overflow-hidden border-b border-sky-100/90 bg-white pt-22 sm:pt-24 lg:flex lg:min-h-[100dvh] lg:flex-col lg:pt-18">
         {/* Background putih menyatu + garis diagonal biru & merah terpisah seperti hero utama */}

@@ -11,12 +11,44 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: "Kontak & Lokasi",
   description:
-    "Hubungi Surya Ambulance 24 jam via WhatsApp 0882-3356-6104, email resmi, dan lihat lokasi basis operasional kami di Semarang, Jawa Tengah.",
+    "Hubungi Surya Ambulance 24 jam via WhatsApp 0882-3356-6104, email resmi, dan lihat lokasi basis operasional kami di Banyumanik, Semarang, Jawa Tengah.",
+  alternates: {
+    canonical: "/kontak/",
+  },
+  openGraph: {
+    title: "Kontak & Lokasi | Surya Ambulance",
+    description:
+      "Hubungi WhatsApp resmi Surya Ambulance 0882-3356-6104 dan lihat lokasi operasional kami di Banyumanik, Semarang.",
+    url: "/kontak/",
+  },
 };
 
 export default function KontakPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Beranda",
+        item: `${siteConfig.url}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Kontak & Lokasi",
+        item: `${siteConfig.url}/kontak/`,
+      },
+    ],
+  };
+
   return (
     <div className="bg-[#F7FBFF]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="flex min-h-[100dvh] items-center pt-22 pb-10 sm:pt-24 sm:pb-12">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="hero-animate overflow-hidden rounded-3xl border border-sky-100/90 bg-white shadow-[0_10px_32px_rgba(11,37,69,0.06)]">
