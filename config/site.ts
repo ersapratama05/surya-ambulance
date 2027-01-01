@@ -55,7 +55,7 @@ export const siteConfig = {
   description:
     "Surya Ambulance berbasis di Semarang, siaga 24 jam melayani ambulans darurat, kecelakaan lalu lintas, antar jemput pasien, rujukan antar kota, hingga jenazah seluruh Indonesia.",
   url: (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://surya-ambulance.netlify.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://suryaaambulance.com"
   ).replace(/\/+$/, ""),
   reviewsEndpoint: process.env.NEXT_PUBLIC_REVIEWS_ENDPOINT || "",
 
