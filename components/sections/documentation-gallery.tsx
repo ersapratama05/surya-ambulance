@@ -29,21 +29,21 @@ const CATEGORIES: GalleryCategory[] = [
 
 const documentationPhotos: DocumentationPhoto[] = [
   {
-    src: "/images/armada.jpeg",
+    src: "/images/armada.webp",
     alt: "Dua unit armada Surya Ambulance bersiaga berdampingan siap beroperasi melayani penjemputan.",
     caption: "Armada Surya Ambulance",
     category: "Armada & Kabin",
     objectPosition: "object-[50%_55%]",
   },
   {
-    src: "/images/jemput-pasien1.jpeg",
+    src: "/images/jemput-pasien1.webp",
     alt: "Petugas Surya Ambulance bersama pendamping memasukkan tandu pasien dengan aman ke dalam kabin.",
     caption: "Penjemputan & Pendampingan Pasien",
     category: "Evakuasi Pasien",
     objectPosition: "object-center",
   },
   {
-    src: "/images/medic.jpeg",
+    src: "/images/medic.webp",
     alt: "Tenda posko MEDIC dan tim siaga Surya Ambulance di lokasi kegiatan lapangan.",
     caption: "Posko Medis Event Lapangan",
     category: "Event & Kedukaan",
@@ -233,10 +233,10 @@ export function DocumentationGallery() {
       setActiveIndex((prev) => Math.min(prev, maxIdx));
     };
 
-    const rafId = window.requestAnimationFrame(updateMax);
+    const timerId = window.setTimeout(updateMax, 180);
     window.addEventListener("resize", updateMax);
     return () => {
-      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
       window.removeEventListener("resize", updateMax);
     };
   }, [computeMaxScrollIndex, activeCategory]);

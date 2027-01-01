@@ -200,11 +200,11 @@ export function TestimonialsSection() {
   React.useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
-    const rafId = window.requestAnimationFrame(syncScrollButtons);
+    const timerId = window.setTimeout(syncScrollButtons, 180);
     track.addEventListener("scroll", syncScrollButtons, { passive: true });
     window.addEventListener("resize", syncScrollButtons);
     return () => {
-      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
       track.removeEventListener("scroll", syncScrollButtons);
       window.removeEventListener("resize", syncScrollButtons);
     };

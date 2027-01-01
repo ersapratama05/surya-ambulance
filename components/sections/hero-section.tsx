@@ -362,8 +362,8 @@ export function HeroSection() {
               <Image
                 src="/images/ambulance-hero-transparent.webp"
                 alt="Armada Surya Ambulance Medical Service & Transport"
-                width={760}
-                height={530}
+                width={640}
+                height={445}
                 priority
                 fetchPriority="high"
                 sizes="(max-width: 640px) 90vw, (max-width: 1024px) 512px, 580px"
