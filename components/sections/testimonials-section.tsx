@@ -29,6 +29,7 @@ export function TestimonialsSection() {
   );
   const [loadError, setLoadError] = React.useState<string>("");
 
+  const sectionRef = React.useRef<HTMLElement>(null);
   const trackRef = React.useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = React.useState(false);
   const [canNext, setCanNext] = React.useState(true);
@@ -103,6 +104,7 @@ export function TestimonialsSection() {
   React.useEffect(() => {
     if (!siteConfig.reviewsEndpoint) return;
     let active = true;
+    let hasStartedInitialFetch = false;
     let lastFetchAt = 0;
 
     const fetchReviews = (silent: boolean) => {
@@ -125,10 +127,35 @@ export function TestimonialsSection() {
         });
     };
 
-    fetchReviews(false);
+    const startInitialFetch = () => {
+      if (hasStartedInitialFetch) return;
+      hasStartedInitialFetch = true;
+      fetchReviews(false);
+    };
+
+    // Defer Google Sheets fetch until user approaches #ulasan so initial page load & LCP stay instant
+    const sectionEl = sectionRef.current;
+    let fetchObserver: IntersectionObserver | null = null;
+    if (sectionEl && typeof IntersectionObserver !== "undefined") {
+      fetchObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              startInitialFetch();
+              fetchObserver?.disconnect();
+              break;
+            }
+          }
+        },
+        { rootMargin: "500px 0px" }
+      );
+      fetchObserver.observe(sectionEl);
+    } else {
+      startInitialFetch();
+    }
 
     const handleVisibilityChange = () => {
-      if (document.visibilityState === "visible") {
+      if (document.visibilityState === "visible" && hasStartedInitialFetch) {
         fetchReviews(true);
       }
     };
@@ -136,6 +163,7 @@ export function TestimonialsSection() {
     document.addEventListener("visibilitychange", handleVisibilityChange);
     return () => {
       active = false;
+      fetchObserver?.disconnect();
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [loadFromEndpoint]);
@@ -310,6 +338,7 @@ export function TestimonialsSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="ulasan"
       className="scroll-mt-18 border-t border-sky-100/90 bg-[#F7FBFF] py-12 sm:py-16"
     >

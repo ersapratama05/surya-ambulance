@@ -153,15 +153,18 @@ export function HeroSection() {
     }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Only reset to hidden AFTER the entire hero section has completely left the viewport
+    // Only reset to hidden AFTER the user has genuinely scrolled past the hero (never at scrollY === 0)
     const sectionObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) {
+          if (!entry.isIntersecting && window.scrollY > 200) {
             hasLeftRef.current = true;
             setAnimateActive(false);
-          } else if (hasLeftRef.current && window.innerWidth < 1024) {
-            // On mobile, hero elements are stacked vertically so replay as soon as hero re-enters
+          } else if (
+            entry.isIntersecting &&
+            hasLeftRef.current &&
+            window.innerWidth < 1024
+          ) {
             hasLeftRef.current = false;
             setAnimateActive(true);
           }

@@ -119,48 +119,40 @@ dialog[open]::backdrop {
   }
 }
 
-/* Hero entrance & replay animations (compositor-only; LCP-safe opacity on first paint) */
+/* Hero entrance & replay animations (compositor-only, full opacity on first paint for instant LCP) */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes hero-text-glide {
     from {
-      opacity: 0.99;
-      transform: translate3d(-18px, 10px, 0);
+      transform: translate3d(-16px, 8px, 0);
     }
     to {
-      opacity: 1;
       transform: translate3d(0, 0, 0);
     }
   }
 
   @keyframes hero-cta-pop {
     from {
-      opacity: 0.99;
-      transform: translate3d(0, 14px, 0) scale(0.96);
+      transform: translate3d(0, 12px, 0) scale(0.97);
     }
     to {
-      opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
     }
   }
 
   @keyframes hero-car-glide {
     from {
-      opacity: 0.99;
-      transform: translate3d(28px, 0, 0) scale(0.97);
+      transform: translate3d(24px, 0, 0) scale(0.98);
     }
     to {
-      opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
     }
   }
 
   @keyframes hero-bar-rise {
     from {
-      opacity: 0.99;
-      transform: translate3d(0, 18px, 0) scale(0.98);
+      transform: translate3d(0, 14px, 0) scale(0.985);
     }
     to {
-      opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
     }
   }
