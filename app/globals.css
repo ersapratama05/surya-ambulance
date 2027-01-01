@@ -119,8 +119,8 @@ dialog[open]::backdrop {
   }
 }
 
-/* Hero entrance & replay animations (compositor-only, full opacity on first paint for instant LCP) */
-@media (prefers-reduced-motion: no-preference) {
+/* Hero entrance & replay animations (desktop only so mobile emits instant LCP with zero NO_LCP) */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
   @keyframes hero-text-glide {
     from {
       transform: translate3d(-16px, 8px, 0);
