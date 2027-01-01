@@ -119,12 +119,12 @@ dialog[open]::backdrop {
   }
 }
 
-/* Hero entrance & replay animations (compositor-only, starts on first paint) */
+/* Hero entrance & replay animations (compositor-only; LCP-safe opacity on first paint) */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes hero-text-glide {
     from {
-      opacity: 0;
-      transform: translate3d(-32px, 14px, 0);
+      opacity: 0.99;
+      transform: translate3d(-18px, 10px, 0);
     }
     to {
       opacity: 1;
@@ -134,8 +134,8 @@ dialog[open]::backdrop {
 
   @keyframes hero-cta-pop {
     from {
-      opacity: 0;
-      transform: translate3d(0, 22px, 0) scale(0.92);
+      opacity: 0.99;
+      transform: translate3d(0, 14px, 0) scale(0.96);
     }
     to {
       opacity: 1;
@@ -145,8 +145,8 @@ dialog[open]::backdrop {
 
   @keyframes hero-car-glide {
     from {
-      opacity: 0;
-      transform: translate3d(56px, 0, 0) scale(0.95);
+      opacity: 0.99;
+      transform: translate3d(28px, 0, 0) scale(0.97);
     }
     to {
       opacity: 1;
@@ -156,8 +156,8 @@ dialog[open]::backdrop {
 
   @keyframes hero-bar-rise {
     from {
-      opacity: 0;
-      transform: translate3d(0, 28px, 0) scale(0.97);
+      opacity: 0.99;
+      transform: translate3d(0, 18px, 0) scale(0.98);
     }
     to {
       opacity: 1;
@@ -174,23 +174,23 @@ dialog[open]::backdrop {
   }
 
   .hero-animate .hero-anim-title {
-    animation: hero-text-glide 560ms cubic-bezier(0.22, 1, 0.36, 1) 20ms both;
+    animation: hero-text-glide 480ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
   }
 
   .hero-animate .hero-anim-desc {
-    animation: hero-text-glide 540ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+    animation: hero-text-glide 480ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
   }
 
   .hero-animate .hero-anim-cta {
-    animation: hero-cta-pop 500ms cubic-bezier(0.22, 1, 0.36, 1) 170ms both;
+    animation: hero-cta-pop 460ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
   }
 
   .hero-animate .hero-anim-car {
-    animation: hero-car-glide 620ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+    animation: hero-car-glide 540ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
   }
 
   .hero-animate .hero-anim-bar {
-    animation: hero-bar-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 190ms both;
+    animation: hero-bar-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
   }
 }
 

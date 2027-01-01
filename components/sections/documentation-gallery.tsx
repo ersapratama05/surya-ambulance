@@ -567,7 +567,7 @@ export function DocumentationGallery() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "block h-2 rounded-full transition-[width,background-color] duration-200",
+                      "block h-2 rounded-full transition-colors duration-200",
                       isCurrent
                         ? "w-6 bg-[#0369A1]"
                         : "w-2 bg-slate-300 hover:bg-slate-400"

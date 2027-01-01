@@ -33,6 +33,7 @@ export default function HomePage() {
         logo: `${siteConfig.url}/images/logo-surya.webp`,
         image: `${siteConfig.url}/images/og-surya-ambulance.jpg`,
         description: siteConfig.description,
+        priceRange: "$$",
         telephone: `+${siteConfig.contact.whatsappNumber}`,
         email: siteConfig.contact.email,
         address: {
@@ -41,6 +42,7 @@ export default function HomePage() {
             "Jl. Rengas Raya 195 RT 5 RW 5, Depan Bunderan, Kel. Padangsari, Kec. Banyumanik",
           addressLocality: "Semarang",
           addressRegion: "Jawa Tengah",
+          postalCode: "50267",
           addressCountry: "ID",
         },
         areaServed: [
