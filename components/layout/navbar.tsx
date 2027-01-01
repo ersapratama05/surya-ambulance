@@ -116,7 +116,6 @@ export function Navbar() {
             alt="Logo Surya Ambulance"
             width={48}
             height={48}
-            priority
             className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11 lg:h-12 lg:w-12"
           />
           <div className="flex min-w-0 flex-col">
