@@ -293,29 +293,30 @@ dialog[open]::backdrop {
     transition-duration: 500ms;
   }
 
-  /* Gallery cards: 3D perspective lift + tilt-straighten + zoom cascade */
+  /* Gallery cards: vertical lift reveal without horizontal shift/scale on the scroll-snap target
+     (scaling or rotating a scroll-snap-align child causes Chromium to auto-snap scrollLeft on load,
+     which cancels LCP tracking on high-DPR mobile devices) */
   .gallery-card-anim {
     transition-property: opacity, transform;
     transition-duration: 280ms;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: 0ms;
-    transform-origin: center bottom;
     will-change: opacity, transform;
   }
 
   [data-track-visible="false"] .gallery-card-anim {
     opacity: 0;
-    transform: perspective(900px) translate3d(0, 38px, 0) rotateX(9deg) scale(0.91);
+    transform: translate3d(0, 24px, 0);
   }
 
   [data-track-visible="true"] .gallery-card-anim {
     opacity: 1;
-    transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
-    transition-duration: 620ms;
+    transform: translate3d(0, 0, 0);
+    transition-duration: 540ms;
     transition-delay: var(--card-delay, 0ms);
   }
 
-  /* Review cards: diagonal sweep-in from right with subtle fan straighten */
+  /* Review cards: smooth vertical lift without horizontal shift/scale on the scroll-snap target */
   .review-card-anim {
     transition-property: opacity, transform;
     transition-duration: 280ms;
@@ -326,13 +327,13 @@ dialog[open]::backdrop {
 
   [data-track-visible="false"] .review-card-anim {
     opacity: 0;
-    transform: translate3d(44px, 18px, 0) rotate(1.6deg) scale(0.95);
+    transform: translate3d(0, 20px, 0);
   }
 
   [data-track-visible="true"] .review-card-anim {
     opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-    transition-duration: 600ms;
+    transform: translate3d(0, 0, 0);
+    transition-duration: 520ms;
     transition-delay: var(--card-delay, 0ms);
   }
 
